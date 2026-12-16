@@ -11,6 +11,7 @@
       --bg: #e8eef5;
       --paper: #ffffff;
       --navy: #0f233c;
+      --navy-soft: #f1f5f9;
       --navy-light: #eef4fa;
       --orange: #e85d1a;
       --orange-dark: #c44508;
@@ -1150,6 +1151,13 @@
     } catch (e) {}
   }
 
+  // Fans preference order (domed):
+  // 1. 35th & Shields (97) -> Overall: 95
+  // 2. Museum Campus (88) -> Overall: 81
+  // 3. Arlington Heights (78) -> Overall: 84
+  // 4. Michael Reese (52) -> Overall: 63
+  // 5. Hammond, IN (38) -> Overall: 68
+  // 6. South Works (34) -> Overall: 62
   const SITES = {
     bridgeport: {
       name: "35th & Shields",
@@ -1313,7 +1321,7 @@
       sentiment: {
         domed: {
           owner: {
-            score: 84,
+            score: 92,
             quote: "“George, darling, 326 acres of luxury retail and sportsbooks? Do you know how many floor-length chinchilla fur coats I can buy with that? Just make the state pay for the ramps.”",
             subs: [
               { label: "Dev", val: "9.4" },
@@ -1325,14 +1333,14 @@
             ]
           },
           fans: {
-            score: 56,
-            quote: "“Da Bears in Arlington Heights?! Room for 400 Weber grills, sure, but $85 parking, two hours on Route 53, and no skyline view is tough on da South Side fans!”",
+            score: 78,
+            quote: "“Room for 400 Weber grills and a dome in Arlington Heights! Still a hike from da city with zero skyline view, though.”",
             subs: [
               { label: "Park", val: "8.8" },
               { label: "View", val: "2.0" },
               { label: "Herit", val: "7.5" },
               { label: "Dist", val: "4.8" },
-              { label: "Rail", val: "3.4" }
+              { label: "Rail", val: "4.4" }
             ]
           },
           nfl: {
@@ -1343,13 +1351,13 @@
               { label: "Cost", val: "7.5" },
               { label: "2031?", val: "6.5" },
               { label: "Herit", val: "7.4" },
-              { label: "Fans", val: "6.2" }
+              { label: "Fans", val: "7.2" }
             ]
           }
         },
         open: {
           owner: {
-            score: 50,
+            score: 58,
             quote: "“We get the 326-acre land play, George, but without a roof we lose all the winter events needed to pay the bonds!”",
             subs: [
               { label: "Dev", val: "9.4" },
@@ -1361,14 +1369,14 @@
             ]
           },
           fans: {
-            score: 44,
-            quote: "“Two hours in Route 53 traffic, $85 to park, retention-pond views, and freezing January winds in an open bowl? Brutal!”",
+            score: 64,
+            quote: "“Great tailgating lots, sure, but two hours in Route 53 traffic and freezing January winds in an open bowl is rough!”",
             subs: [
               { label: "Park", val: "8.8" },
               { label: "View", val: "2.0" },
               { label: "Herit", val: "7.5" },
               { label: "Dist", val: "4.8" },
-              { label: "Rail", val: "3.4" }
+              { label: "Rail", val: "4.4" }
             ]
           },
           nfl: {
@@ -1379,7 +1387,7 @@
               { label: "Cost", val: "4.5" },
               { label: "2031?", val: "6.8" },
               { label: "Herit", val: "7.1" },
-              { label: "Fans", val: "5.0" }
+              { label: "Fans", val: "5.8" }
             ]
           }
         }
@@ -1430,7 +1438,7 @@
       sentiment: {
         domed: {
           owner: {
-            score: 66,
+            score: 70,
             quote: "“Ugh, zero private real estate development on public parkland?! How am I supposed to fund my winter fur coat collection if we can't even build a luxury hotel?”",
             subs: [
               { label: "Dev", val: "4.5" },
@@ -1466,7 +1474,7 @@
         },
         open: {
           owner: {
-            score: 44,
+            score: 46,
             quote: "“Zero surrounding real estate development plus no winter events makes the family math completely impossible, George!”",
             subs: [
               { label: "Dev", val: "4.5" },
@@ -1518,10 +1526,10 @@
       name: "Michael Reese",
       fullName: "Michael Reese Hospital Site (Bronzeville)",
       coords: [442, 265],
-      charHeadline: "<span>Michael Reese (Bronzeville):</span> Big Bronzeville lakefront footprint near Green Line &amp; Metra, but requires brownfield cleanup &amp; parcel assembly.",
+      charHeadline: "<span>Michael Reese (Bronzeville):</span> Big Bronzeville footprint, but harder to reach without direct Red Line service and requires brownfield cleanup.",
       charPills: [
         { text: "Road/Site Tab: ~$420M", orange: true },
-        { text: "Bronzeville Lakefront", orange: false },
+        { text: "Harder Transit Access", orange: false },
         { text: "Cleanup + Parcel Assembly", orange: false }
       ],
       viewLabel: "Bronzeville + Lake Glimpse",
@@ -1534,7 +1542,7 @@
       songFootnote: "100% Chicago, 100% Illinois, right in historic Bronzeville.",
       infraCost: 420,
       infraPenalty: 15,
-      infraDesc: "Brownfield remediation, Green Line & street upgrades",
+      infraDesc: "Brownfield remediation, transit links & street upgrades",
       infraTag: "~$420M Site & Transit Prep Ask",
       starCost: 240,
       starPenalty: 8,
@@ -1544,77 +1552,77 @@
       exemptDesc: "Chicago Stadium Authority owns stadium",
       exemptTag: "~$220M Local Tax Exemption",
       soldierCost: 600,
-      dealAlert: "💡 Bronzeville trade-off, George: Michael Reese keeps the team in Chicago with development room, but requires ~$420M in site cleanup and transit upgrades.",
+      dealAlert: "💡 Bronzeville trade-off, George: Michael Reese keeps the team in Chicago, but fans face a tougher trek to get there and taxpayers face ~$420M in site cleanup and transit upgrades.",
       sentiment: {
         domed: {
           owner: {
-            score: 82,
-            quote: "“Michael Reese in Bronzeville has room to build and a dome for winter concerts, George, just watch the hospital cleanup bill on my fur fund!”",
+            score: 64,
+            quote: "“Michael Reese in Bronzeville stays in the city, George, but hospital cleanup costs and parcel headaches take a bite out of my fur-coat fund!”",
             subs: [
-              { label: "Dev", val: "8.5" },
+              { label: "Dev", val: "7.8" },
               { label: "Util", val: "9.5" },
               { label: "Herit", val: "10.0" },
-              { label: "Costs", val: "7.9" },
-              { label: "Infra", val: "6.8" },
-              { label: "2031?", val: "7.2" }
+              { label: "Costs", val: "6.2" },
+              { label: "Infra", val: "5.8" },
+              { label: "2031?", val: "6.4" }
             ]
           },
           fans: {
-            score: 89,
-            quote: "“Bronzeville Bears with 10/10 fight song pride and L-train access! Just gotta clear out da old hospital dirt first.”",
+            score: 52,
+            quote: "“Love keeping da Bears in Chicago, George, but Michael Reese is a hike from da Red Line and a pain to get in and out of on Sundays!”",
             subs: [
-              { label: "Park", val: "7.8" },
+              { label: "Park", val: "4.6" },
               { label: "View", val: "8.2" },
               { label: "Herit", val: "10.0" },
-              { label: "Dist", val: "9.1" },
-              { label: "Rail", val: "8.8" }
+              { label: "Dist", val: "5.4" },
+              { label: "Rail", val: "4.5" }
             ]
           },
           nfl: {
-            score: 87,
-            quote: "“Chicago market and dome checks the boxes, though brownfield cleanup timeline adds execution risk.”",
+            score: 72,
+            quote: "“Chicago market and dome help, though tighter transit access and brownfield cleanup add execution risk.”",
             subs: [
-              { label: "Tax", val: "8.4" },
-              { label: "Cost", val: "8.2" },
-              { label: "2031?", val: "7.2" },
-              { label: "Herit", val: "9.7" },
-              { label: "Fans", val: "8.9" }
+              { label: "Tax", val: "7.6" },
+              { label: "Cost", val: "7.4" },
+              { label: "2031?", val: "6.4" },
+              { label: "Herit", val: "9.5" },
+              { label: "Fans", val: "6.2" }
             ]
           }
         },
         open: {
           owner: {
-            score: 54,
+            score: 46,
             quote: "“Hospital cleanup costs plus no winter dome events? That squeezes my luxury budget, George.”",
             subs: [
-              { label: "Dev", val: "8.5" },
+              { label: "Dev", val: "7.8" },
               { label: "Util", val: "3.8" },
               { label: "Herit", val: "10.0" },
-              { label: "Costs", val: "5.5" },
-              { label: "Infra", val: "6.8" },
-              { label: "2031?", val: "7.5" }
+              { label: "Costs", val: "4.8" },
+              { label: "Infra", val: "5.8" },
+              { label: "2031?", val: "6.8" }
             ]
           },
           fans: {
-            score: 81,
-            quote: "“South Side city vibe and 10/10 fight song, though winter winds off the lake will bite.”",
+            score: 44,
+            quote: "“Tougher transit trip to get there AND sitting outside in December wind off the lake? No thanks!”",
             subs: [
-              { label: "Park", val: "7.8" },
+              { label: "Park", val: "4.6" },
               { label: "View", val: "8.2" },
               { label: "Herit", val: "10.0" },
-              { label: "Dist", val: "9.1" },
-              { label: "Rail", val: "8.8" }
+              { label: "Dist", val: "5.4" },
+              { label: "Rail", val: "4.5" }
             ]
           },
           nfl: {
-            score: 56,
-            quote: "“No roof means no Super Bowl or Final Four bid for the league.”",
+            score: 48,
+            quote: "“No roof means no Super Bowl or Final Four bid, and transit flow is tight.”",
             subs: [
-              { label: "Tax", val: "8.4" },
-              { label: "Cost", val: "5.8" },
-              { label: "2031?", val: "7.5" },
-              { label: "Herit", val: "9.5" },
-              { label: "Fans", val: "8.2" }
+              { label: "Tax", val: "7.6" },
+              { label: "Cost", val: "5.2" },
+              { label: "2031?", val: "6.8" },
+              { label: "Herit", val: "9.2" },
+              { label: "Fans", val: "5.6" }
             ]
           }
         }
@@ -1634,10 +1642,10 @@
       name: "South Works",
       fullName: "U.S. Steel South Works (South Side Lakefront)",
       coords: [505, 316],
-      charHeadline: "<span>U.S. Steel South Works:</span> Massive South Side lakefront acreage on Lake Michigan, but needs heavy brownfield cleanup &amp; new transit links.",
+      charHeadline: "<span>U.S. Steel South Works:</span> Massive South Side lakefront acreage, but hardest to get to with no direct L line and heavy brownfield cleanup.",
       charPills: [
         { text: "Site/Transit Tab: ~$690M", orange: true },
-        { text: "Lakefront Steel Acreage", orange: false },
+        { text: "Hardest Transit Trek", orange: false },
         { text: "Needs Rail & Cleanup", orange: false }
       ],
       viewLabel: "Lake Michigan South Shore",
@@ -1660,77 +1668,77 @@
       exemptDesc: "Chicago Stadium Authority owns stadium",
       exemptTag: "~$220M Local Tax Exemption",
       soldierCost: 600,
-      dealAlert: "⚠️ South Works reality check, George: Big lakefront acreage and 10/10 fight song pride, but ~$690M in mill cleanup and transit/road buildout plus a long suburban trek.",
+      dealAlert: "⚠️ South Works reality check, George: Big lakefront acreage, but it's the hardest site for fans to reach and needs ~$690M in mill cleanup and transit/road buildout.",
       sentiment: {
         domed: {
           owner: {
-            score: 85,
-            quote: "“Huge lakefront land at South Works and a dome for winter concerts, George! Just don't make me pay $690M to clean up old steel slag.”",
+            score: 69,
+            quote: "“Huge lakefront land at South Works and a dome, George, but $690M in mill cleanup and building new transit lines hurts my fur-coat fund!”",
             subs: [
-              { label: "Dev", val: "9.0" },
+              { label: "Dev", val: "8.4" },
               { label: "Util", val: "9.5" },
               { label: "Herit", val: "10.0" },
-              { label: "Costs", val: "7.6" },
-              { label: "Infra", val: "4.8" },
-              { label: "2031?", val: "5.8" }
+              { label: "Costs", val: "6.4" },
+              { label: "Infra", val: "4.2" },
+              { label: "2031?", val: "5.4" }
             ]
           },
           fans: {
-            score: 78,
-            quote: "“Lake Michigan views and 10/10 fight song pride, though getting out to South Works from da suburbs takes all afternoon!”",
+            score: 34,
+            quote: "“South Works is a brutal haul to get to, George! No direct L line, bottle-necked roads, and a two-hour trek from da rest of Chicagoland!”",
             subs: [
-              { label: "Park", val: "8.5" },
+              { label: "Park", val: "5.2" },
               { label: "View", val: "8.8" },
               { label: "Herit", val: "10.0" },
-              { label: "Dist", val: "5.6" },
-              { label: "Rail", val: "5.2" }
+              { label: "Dist", val: "2.8" },
+              { label: "Rail", val: "2.5" }
             ]
           },
           nfl: {
-            score: 83,
-            quote: "“Big lakefront footprint and dome help, but distance from downtown hotels and transit buildout need work.”",
+            score: 76,
+            quote: "“Big lakefront footprint and dome help, though distance from downtown hotels and major transit gaps are big hurdles.”",
             subs: [
-              { label: "Tax", val: "8.1" },
-              { label: "Cost", val: "7.5" },
-              { label: "2031?", val: "5.8" },
-              { label: "Herit", val: "9.5" },
-              { label: "Fans", val: "7.8" }
+              { label: "Tax", val: "7.8" },
+              { label: "Cost", val: "7.2" },
+              { label: "2031?", val: "5.4" },
+              { label: "Herit", val: "9.4" },
+              { label: "Fans", val: "4.8" }
             ]
           }
         },
         open: {
           owner: {
-            score: 53,
+            score: 48,
             quote: "“Heavy mill cleanup plus no winter dome revenue? That takes a big bite out of my fur-coat fund.”",
             subs: [
-              { label: "Dev", val: "9.0" },
+              { label: "Dev", val: "8.4" },
               { label: "Util", val: "3.8" },
               { label: "Herit", val: "10.0" },
-              { label: "Costs", val: "5.0" },
-              { label: "Infra", val: "4.8" },
-              { label: "2031?", val: "6.2" }
+              { label: "Costs", val: "4.6" },
+              { label: "Infra", val: "4.2" },
+              { label: "2031?", val: "5.8" }
             ]
           },
           fans: {
-            score: 70,
-            quote: "“Right on Lake Michigan with 10/10 fight song pride, but lake winds off the water in December will freeze your socks off.”",
+            score: 26,
+            quote: "“Hardest stadium in Chicagoland to get to AND freezing lake winds in an open bowl? Brutal!”",
             subs: [
-              { label: "Park", val: "8.5" },
+              { label: "Park", val: "5.2" },
               { label: "View", val: "8.8" },
               { label: "Herit", val: "10.0" },
-              { label: "Dist", val: "5.6" },
-              { label: "Rail", val: "5.2" }
+              { label: "Dist", val: "2.8" },
+              { label: "Rail", val: "2.5" }
             ]
           },
           nfl: {
-            score: 52,
-            quote: "“No roof means no Super Bowl or Final Four bid for the league.”",
+            score: 46,
+            quote: "“No roof and weak transit access rule out major league showcase events.”",
             subs: [
-              { label: "Tax", val: "8.1" },
-              { label: "Cost", val: "5.2" },
-              { label: "2031?", val: "6.2" },
-              { label: "Herit", val: "9.2" },
-              { label: "Fans", val: "7.1" }
+              { label: "Tax", val: "7.8" },
+              { label: "Cost", val: "5.0" },
+              { label: "2031?", val: "5.8" },
+              { label: "Herit", val: "9.0" },
+              { label: "Fans", val: "4.2" }
             ]
           }
         }
@@ -1779,73 +1787,73 @@
       sentiment: {
         domed: {
           owner: {
-            score: 72,
-            quote: "“Indiana? George, my bespoke Maybach literally refuses to cross the Skyway, and the refinery smoke will ruin my mink!”",
+            score: 82,
+            quote: "“Indiana is throwing $1B+ at us for a dome, George! Just keep my Maybach windows rolled up past the refinery smoke so it doesn't ruin my sable fur coats.”",
             subs: [
-              { label: "Dev", val: "6.4" },
+              { label: "Dev", val: "6.8" },
               { label: "Util", val: "9.5" },
               { label: "Herit", val: "0.0" },
-              { label: "Costs", val: "8.8" },
-              { label: "Infra", val: "6.0" },
-              { label: "2031?", val: "7.8" }
+              { label: "Costs", val: "9.2" },
+              { label: "Infra", val: "8.4" },
+              { label: "2031?", val: "8.0" }
             ]
           },
           fans: {
-            score: 14,
-            quote: "“DA INDIANA BEARS?! Are you kiddin' me, George?! You can't sing 'Pride and joy of Illinois' next to a steel mill in Hammond!”",
+            score: 38,
+            quote: "“Hammond, Indiana?! At least you can hop right off I-90/94 with a roof, George, but moving da Bears out of Illinois next to smokestacks is brutal!”",
             subs: [
               { label: "Park", val: "7.5" },
               { label: "View", val: "1.0" },
               { label: "Herit", val: "0.0" },
-              { label: "Dist", val: "3.5" },
-              { label: "Rail", val: "3.0" }
+              { label: "Dist", val: "4.2" },
+              { label: "Rail", val: "3.2" }
             ]
           },
           nfl: {
-            score: 54,
-            quote: "“I love a $1 billion public subsidy as much as anyone, George, but moving the charter franchise out of Illinois with refinery views triggers a massive brand headache.”",
+            score: 70,
+            quote: "“A $1 billion public subsidy and a dome look great on paper, though moving a charter franchise across the Indiana border creates a brand headache.”",
             subs: [
-              { label: "Tax", val: "8.6" },
-              { label: "Cost", val: "8.2" },
-              { label: "2031?", val: "7.8" },
-              { label: "Herit", val: "1.5" },
-              { label: "Fans", val: "2.2" }
+              { label: "Tax", val: "8.8" },
+              { label: "Cost", val: "8.6" },
+              { label: "2031?", val: "8.0" },
+              { label: "Herit", val: "2.0" },
+              { label: "Fans", val: "4.2" }
             ]
           }
         },
         open: {
           owner: {
-            score: 34,
+            score: 42,
             quote: "“Nobody is moving to Indiana just to sit outside in lake-effect snow off Lake Michigan, George!”",
             subs: [
-              { label: "Dev", val: "6.4" },
+              { label: "Dev", val: "6.8" },
               { label: "Util", val: "3.8" },
               { label: "Herit", val: "0.0" },
-              { label: "Costs", val: "4.0" },
-              { label: "Infra", val: "6.0" },
-              { label: "2031?", val: "8.0" }
+              { label: "Costs", val: "4.5" },
+              { label: "Infra", val: "8.4" },
+              { label: "2031?", val: "8.2" }
             ]
           },
           fans: {
-            score: 8,
+            score: 28,
             quote: "“Wrong state, 0.0 fight song score, no roof, refinery views, and Skyway toll traffic. Pure misery!”",
             subs: [
               { label: "Park", val: "7.5" },
               { label: "View", val: "1.0" },
               { label: "Herit", val: "0.0" },
-              { label: "Dist", val: "3.5" },
-              { label: "Rail", val: "3.0" }
+              { label: "Dist", val: "4.2" },
+              { label: "Rail", val: "3.2" }
             ]
           },
           nfl: {
-            score: 28,
+            score: 36,
             quote: "“Zero Super Bowl appeal and massive PR headache for the league.”",
             subs: [
-              { label: "Tax", val: "8.6" },
-              { label: "Cost", val: "4.2" },
-              { label: "2031?", val: "8.0" },
-              { label: "Herit", val: "1.2" },
-              { label: "Fans", val: "1.8" }
+              { label: "Tax", val: "8.8" },
+              { label: "Cost", val: "4.4" },
+              { label: "2031?", val: "8.2" },
+              { label: "Herit", val: "1.5" },
+              { label: "Fans", val: "3.0" }
             ]
           }
         }
