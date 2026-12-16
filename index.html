@@ -110,7 +110,7 @@
       justify-content: center;
     }
     .step-intro-card {
-      max-width: 720px;
+      max-width: 680px;
       width: 100%;
       margin: 0 auto;
       background: #ffffff;
@@ -401,7 +401,7 @@
     }
 
     .sentiment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 680px) { .sentiment-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .sentiment-grid { grid-template-columns: 1fr; } }
 
     .sent-item {
       background: #183354;
@@ -423,7 +423,7 @@
       border-left: 3px solid var(--orange);
       border-radius: 4px;
       padding: 7px 8px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .score-quote-speaker {
       display: block;
@@ -441,8 +441,17 @@
       font-style: italic;
     }
 
-    .subscore-factors { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
-    .sub-tag { background: #0f233c; border: 1px solid #60a5fa; color: #e0f2fe; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+    .subscore-factors { display: flex; gap: 4px; margin-top: auto; flex-wrap: wrap; }
+    .sub-tag {
+      background: #0f233c;
+      border: 1px solid #60a5fa;
+      color: #e0f2fe;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 5.5px;
+      border-radius: 4px;
+      line-height: 1.25;
+    }
     .sub-tag.orange { border-color: var(--orange); color: #ffffff; }
     .sub-tag.penalty { background: #450a0a; border-color: #f87171; color: #fecaca; }
 
@@ -904,8 +913,9 @@
           </div>
         </div>
 
-        <!-- 3-COLUMN SCORE CARDS WITH SUB-SCORES & EMBEDDED QUOTES -->
+        <!-- 3-COLUMN SCORE CARDS WITH FULL SUBSCORES & EMBEDDED QUOTES -->
         <div class="sentiment-grid">
+          <!-- LEFT: MCCASKEY FAMILY + BROTHER MICHAEL -->
           <div class="sent-item">
             <div>
               <div class="sent-head">
@@ -921,6 +931,7 @@
             <div class="subscore-factors" id="mccaskeyFactors"></div>
           </div>
 
+          <!-- MIDDLE: SUPER FANS + BILL SWERSKI -->
           <div class="sent-item">
             <div>
               <div class="sent-head">
@@ -936,6 +947,7 @@
             <div class="subscore-factors" id="fanFactors"></div>
           </div>
 
+          <!-- RIGHT: THE NFL + ROGER GOODELL -->
           <div class="sent-item">
             <div>
               <div class="sent-head">
@@ -1180,7 +1192,6 @@
 
     <!-- STREAMLINED 4 MODULES -->
     <div class="modules-grid">
-      <!-- 1. UTILIZATION -->
       <div class="card">
         <div>
           <div class="card-header">
@@ -1199,7 +1210,6 @@
         <div class="alert-banner" id="utilNote"></div>
       </div>
 
-      <!-- 2. SURROUNDING DEVELOPMENT OPPORTUNITY -->
       <div class="card">
         <div>
           <div class="card-header">
@@ -1218,7 +1228,6 @@
         <div class="alert-banner" id="devNote"></div>
       </div>
 
-      <!-- 3. VIEW FROM YOUR SEAT -->
       <div class="card">
         <div>
           <div class="card-header">
@@ -1235,7 +1244,6 @@
         </div>
       </div>
 
-      <!-- 4. FIGHT SONG CHECK -->
       <div class="card">
         <div>
           <div class="card-header">
@@ -1386,14 +1394,88 @@
       ],
       sentiment: {
         domed: {
-          owner: [93, "“Bridgeport? Wait. 75 acres of surface lots we can turn into luxury condos and retail? Okay, I can still afford two new sable fur coats.”", "Dev: 8.8", "Roof: 9.5"],
-          fans: [97, "“DA BEARS! Red Line, Green Line, Metra, Dan Ryan, and classic South Side tailgating. Ditka himself would ride the L to 35th Street!”", "Song: 10.0", "View: 9.6"],
-          nfl: [96, "“Ten minutes from 45,000 downtown hotel rooms with a domed roof and iconic Loop skyline view. This checks every box for an NFL Super Bowl host.”", "Dome: 9.8", "Market: 9.5"]
+          owner: {
+            score: 93,
+            quote: "“Bridgeport? Wait. 75 acres of surface lots we can turn into luxury condos and retail? Okay, I can still afford two new sable fur coats.”",
+            subs: [
+              { label: "Dev", val: "8.8" },
+              { label: "Util", val: "9.5" },
+              { label: "Diff", val: "8.4" },
+              { label: "Herit", val: "10.0" },
+              { label: "Costs", val: "9.2" },
+              { label: "Infra", val: "9.4" },
+              { label: "2031?", val: "9.0" }
+            ]
+          },
+          fans: {
+            score: 97,
+            quote: "“DA BEARS! Red Line, Green Line, Metra, Dan Ryan, and classic South Side tailgating. Ditka himself would ride the L to 35th Street!”",
+            subs: [
+              { label: "Park", val: "8.6" },
+              { label: "Cost", val: "9.2" },
+              { label: "View", val: "9.6" },
+              { label: "Herit", val: "10.0" },
+              { label: "Tax", val: "9.0" },
+              { label: "Spend", val: "9.1" },
+              { label: "Dist", val: "9.5" },
+              { label: "Rail", val: "9.8" },
+              { label: "2031?", val: "9.0" }
+            ]
+          },
+          nfl: {
+            score: 96,
+            quote: "“Ten minutes from 45,000 downtown hotel rooms with a domed roof and iconic Loop skyline view. This checks every box for an NFL Super Bowl host.”",
+            subs: [
+              { label: "Tax", val: "9.1" },
+              { label: "Cost", val: "9.3" },
+              { label: "2031?", val: "9.0" },
+              { label: "Diff", val: "8.8" },
+              { label: "Herit", val: "9.9" },
+              { label: "Fans", val: "9.7" }
+            ]
+          }
         },
         open: {
-          owner: [65, "“We get the 75-acre lot development, George, but without a roof we lose all the winter concerts that pay for my fur coats!”", "Dev: 8.8", "Roof: 3.8"],
-          fans: [88, "“Bear weather in da city with Loop skyline views! Still 10 out of 10 on the fight song, even if my polish sausage freezes in January!”", "Song: 10.0", "View: 9.6"],
-          nfl: [62, "“Great skyline view, George, but the NFL rarely awards Super Bowls or Final Fours to open-air cold-weather stadiums.”", "Dome: 3.5", "Market: 9.5"]
+          owner: {
+            score: 65,
+            quote: "“We get the 75-acre lot development, George, but without a roof we lose all the winter concerts that pay for my fur coats!”",
+            subs: [
+              { label: "Dev", val: "8.8" },
+              { label: "Util", val: "3.8" },
+              { label: "Diff", val: "8.4" },
+              { label: "Herit", val: "10.0" },
+              { label: "Costs", val: "6.2" },
+              { label: "Infra", val: "9.4" },
+              { label: "2031?", val: "9.2" }
+            ]
+          },
+          fans: {
+            score: 88,
+            quote: "“Bear weather in da city with Loop skyline views! Still 10 out of 10 on the fight song, even if my polish sausage freezes in January!”",
+            subs: [
+              { label: "Park", val: "8.6" },
+              { label: "Cost", val: "8.8" },
+              { label: "View", val: "9.6" },
+              { label: "Herit", val: "10.0" },
+              { label: "Tax", val: "9.0" },
+              { label: "Spend", val: "8.7" },
+              { label: "Dist", val: "9.5" },
+              { label: "Rail", val: "9.8" },
+              { label: "2031?", val: "9.2" }
+            ]
+          },
+          nfl: {
+            score: 62,
+            quote: "“Great skyline view, George, but the NFL rarely awards Super Bowls or Final Fours to open-air cold-weather stadiums.”",
+            subs: [
+              { label: "Tax", val: "9.1" },
+              { label: "Cost", val: "6.4" },
+              { label: "2031?", val: "9.2" },
+              { label: "Diff", val: "8.8" },
+              { label: "Herit", val: "9.6" },
+              { label: "Fans", val: "8.8" }
+            ]
+          }
         }
       },
       skylineSvg: `
@@ -1471,14 +1553,88 @@
       ],
       sentiment: {
         domed: {
-          owner: [84, "“George, darling, 326 acres of luxury retail and sportsbooks? Do you know how many floor-length chinchilla fur coats I can buy with that? Just make the state pay for the ramps.”", "Dev: 9.4", "Roof: 9.5"],
-          fans: [56, "“Da Bears in Arlington Heights?! Room for 400 Weber grills, sure, but $85 parking, two hours on Route 53, and no skyline view is tough on da South Side fans!”", "Song: 7.5", "View: 2.0"],
-          nfl: [74, "“Put a roof on a 326-acre campus and we'll look at Chicago for a Super Bowl, though VIP shuttles from Loop hotels face a 27-mile haul with zero skyline shots.”", "Dome: 9.2", "Hotels: 6.4"]
+          owner: {
+            score: 84,
+            quote: "“George, darling, 326 acres of luxury retail and sportsbooks? Do you know how many floor-length chinchilla fur coats I can buy with that? Just make the state pay for the ramps.”",
+            subs: [
+              { label: "Dev", val: "9.4" },
+              { label: "Util", val: "9.5" },
+              { label: "Diff", val: "5.4" },
+              { label: "Herit", val: "7.5" },
+              { label: "Costs", val: "7.8" },
+              { label: "Infra", val: "4.2" },
+              { label: "2031?", val: "6.5" }
+            ]
+          },
+          fans: {
+            score: 56,
+            quote: "“Da Bears in Arlington Heights?! Room for 400 Weber grills, sure, but $85 parking, two hours on Route 53, and no skyline view is tough on da South Side fans!”",
+            subs: [
+              { label: "Park", val: "8.8" },
+              { label: "Cost", val: "5.2" },
+              { label: "View", val: "2.0" },
+              { label: "Herit", val: "7.5" },
+              { label: "Tax", val: "5.8" },
+              { label: "Spend", val: "5.0" },
+              { label: "Dist", val: "4.8" },
+              { label: "Rail", val: "3.4" },
+              { label: "2031?", val: "6.5" }
+            ]
+          },
+          nfl: {
+            score: 74,
+            quote: "“Put a roof on a 326-acre campus and we'll look at Chicago for a Super Bowl, though VIP shuttles from Loop hotels face a 27-mile haul with zero skyline shots.”",
+            subs: [
+              { label: "Tax", val: "7.2" },
+              { label: "Cost", val: "7.5" },
+              { label: "2031?", val: "6.5" },
+              { label: "Diff", val: "5.8" },
+              { label: "Herit", val: "7.4" },
+              { label: "Fans", val: "6.2" }
+            ]
+          }
         },
         open: {
-          owner: [50, "“We get the 326-acre land play, George, but without a roof we lose all the winter events needed to pay the bonds!”", "Dev: 9.4", "Roof: 3.8"],
-          fans: [44, "“Two hours in Route 53 traffic, $85 to park, retention-pond views, and freezing January winds in an open bowl? Brutal!”", "Song: 7.5", "View: 2.0"],
-          nfl: [42, "“No Super Bowl or Final Four without a roof, and 27 miles outside downtown Chicago.”", "Dome: 3.5", "Hotels: 6.4"]
+          owner: {
+            score: 50,
+            quote: "“We get the 326-acre land play, George, but without a roof we lose all the winter events needed to pay the bonds!”",
+            subs: [
+              { label: "Dev", val: "9.4" },
+              { label: "Util", val: "3.8" },
+              { label: "Diff", val: "5.4" },
+              { label: "Herit", val: "7.5" },
+              { label: "Costs", val: "5.2" },
+              { label: "Infra", val: "4.2" },
+              { label: "2031?", val: "6.8" }
+            ]
+          },
+          fans: {
+            score: 44,
+            quote: "“Two hours in Route 53 traffic, $85 to park, retention-pond views, and freezing January winds in an open bowl? Brutal!”",
+            subs: [
+              { label: "Park", val: "8.8" },
+              { label: "Cost", val: "4.8" },
+              { label: "View", val: "2.0" },
+              { label: "Herit", val: "7.5" },
+              { label: "Tax", val: "5.8" },
+              { label: "Spend", val: "4.6" },
+              { label: "Dist", val: "4.8" },
+              { label: "Rail", val: "3.4" },
+              { label: "2031?", val: "6.8" }
+            ]
+          },
+          nfl: {
+            score: 42,
+            quote: "“No Super Bowl or Final Four without a roof, and 27 miles outside downtown Chicago.”",
+            subs: [
+              { label: "Tax", val: "7.2" },
+              { label: "Cost", val: "4.5" },
+              { label: "2031?", val: "6.8" },
+              { label: "Diff", val: "5.8" },
+              { label: "Herit", val: "7.1" },
+              { label: "Fans", val: "5.0" }
+            ]
+          }
         }
       },
       skylineSvg: `
@@ -1545,14 +1701,88 @@
       ],
       sentiment: {
         domed: {
-          owner: [66, "“Ugh, zero private real estate development on public parkland?! How am I supposed to fund my winter fur coat collection if we can't even build a luxury hotel?”", "Dev: 4.5", "Roof: 9.5"],
-          fans: [88, "“Greatest blimp shot in da NFL, my friend, with 10/10 lakefront views and fight song pride, even if it's a long walk from the Roosevelt L!”", "Song: 10.0", "View: 10.0"],
-          nfl: [96, "“The NFL loves the lakefront postcard. Just tell me how you get past the environmental lawsuits before 2031.”", "Dome: 9.8", "View: 10.0"]
+          owner: {
+            score: 66,
+            quote: "“Ugh, zero private real estate development on public parkland?! How am I supposed to fund my winter fur coat collection if we can't even build a luxury hotel?”",
+            subs: [
+              { label: "Dev", val: "4.5" },
+              { label: "Util", val: "9.5" },
+              { label: "Diff", val: "3.2" },
+              { label: "Herit", val: "10.0" },
+              { label: "Costs", val: "6.4" },
+              { label: "Infra", val: "3.5" },
+              { label: "2031?", val: "4.0" }
+            ]
+          },
+          fans: {
+            score: 88,
+            quote: "“Greatest blimp shot in da NFL, my friend, with 10/10 lakefront views and fight song pride, even if it's a long walk from the Roosevelt L!”",
+            subs: [
+              { label: "Park", val: "4.2" },
+              { label: "Cost", val: "8.4" },
+              { label: "View", val: "10.0" },
+              { label: "Herit", val: "10.0" },
+              { label: "Tax", val: "7.8" },
+              { label: "Spend", val: "8.2" },
+              { label: "Dist", val: "9.0" },
+              { label: "Rail", val: "8.6" },
+              { label: "2031?", val: "4.0" }
+            ]
+          },
+          nfl: {
+            score: 96,
+            quote: "“The NFL loves the lakefront postcard. Just tell me how you get past the environmental lawsuits before 2031.”",
+            subs: [
+              { label: "Tax", val: "8.5" },
+              { label: "Cost", val: "7.8" },
+              { label: "2031?", val: "4.0" },
+              { label: "Diff", val: "3.5" },
+              { label: "Herit", val: "10.0" },
+              { label: "Fans", val: "9.4" }
+            ]
+          }
         },
         open: {
-          owner: [44, "“Zero surrounding real estate development plus no winter events makes the family math completely impossible, George!”", "Dev: 4.5", "Roof: 3.8"],
-          fans: [80, "“Feels like classic Soldier Field with 10/10 lakefront views, though that lakefront wind chill in December is no joke!”", "Song: 10.0", "View: 10.0"],
-          nfl: [62, "“Stunning TV shots in September, zero chance of hosting a February Super Bowl.”", "Dome: 3.5", "View: 10.0"]
+          owner: {
+            score: 44,
+            quote: "“Zero surrounding real estate development plus no winter events makes the family math completely impossible, George!”",
+            subs: [
+              { label: "Dev", val: "4.5" },
+              { label: "Util", val: "3.8" },
+              { label: "Diff", val: "3.2" },
+              { label: "Herit", val: "10.0" },
+              { label: "Costs", val: "4.2" },
+              { label: "Infra", val: "3.5" },
+              { label: "2031?", val: "4.5" }
+            ]
+          },
+          fans: {
+            score: 80,
+            quote: "“Feels like classic Soldier Field with 10/10 lakefront views, though that lakefront wind chill in December is no joke!”",
+            subs: [
+              { label: "Park", val: "4.2" },
+              { label: "Cost", val: "8.0" },
+              { label: "View", val: "10.0" },
+              { label: "Herit", val: "10.0" },
+              { label: "Tax", val: "7.8" },
+              { label: "Spend", val: "7.9" },
+              { label: "Dist", val: "9.0" },
+              { label: "Rail", val: "8.6" },
+              { label: "2031?", val: "4.5" }
+            ]
+          },
+          nfl: {
+            score: 62,
+            quote: "“Stunning TV shots in September, zero chance of hosting a February Super Bowl.”",
+            subs: [
+              { label: "Tax", val: "8.5" },
+              { label: "Cost", val: "5.4" },
+              { label: "2031?", val: "4.5" },
+              { label: "Diff", val: "3.5" },
+              { label: "Herit", val: "9.8" },
+              { label: "Fans", val: "8.6" }
+            ]
+          }
         }
       },
       skylineSvg: `
@@ -1569,7 +1799,7 @@
         </svg>`
     },
     reese: {
-      name: "Michael Reese (Bronzeville)",
+      name: "Michael Reese",
       fullName: "Michael Reese Hospital Site (Bronzeville)",
       coords: [442, 265],
       charHeadline: "<span>Michael Reese (Bronzeville):</span> Big Bronzeville lakefront footprint near Green Line &amp; Metra, but requires brownfield cleanup &amp; parcel assembly.",
@@ -1620,14 +1850,88 @@
       ],
       sentiment: {
         domed: {
-          owner: [82, "“Michael Reese in Bronzeville has room to build and a dome for winter concerts, George, just watch the hospital cleanup bill on my fur fund!”", "Dev: 8.5", "Roof: 9.5"],
-          fans: [89, "“Bronzeville Bears with 10/10 fight song pride and L-train access! Just gotta clear out da old hospital dirt first.”", "Song: 10.0", "View: 8.2"],
-          nfl: [87, "“Chicago market and dome checks the boxes, though brownfield cleanup timeline adds execution risk.”", "Dome: 9.6", "Site: 7.8"]
+          owner: {
+            score: 82,
+            quote: "“Michael Reese in Bronzeville has room to build and a dome for winter concerts, George, just watch the hospital cleanup bill on my fur fund!”",
+            subs: [
+              { label: "Dev", val: "8.5" },
+              { label: "Util", val: "9.5" },
+              { label: "Diff", val: "6.4" },
+              { label: "Herit", val: "10.0" },
+              { label: "Costs", val: "7.9" },
+              { label: "Infra", val: "6.8" },
+              { label: "2031?", val: "7.2" }
+            ]
+          },
+          fans: {
+            score: 89,
+            quote: "“Bronzeville Bears with 10/10 fight song pride and L-train access! Just gotta clear out da old hospital dirt first.”",
+            subs: [
+              { label: "Park", val: "7.8" },
+              { label: "Cost", val: "8.5" },
+              { label: "View", val: "8.2" },
+              { label: "Herit", val: "10.0" },
+              { label: "Tax", val: "8.2" },
+              { label: "Spend", val: "8.4" },
+              { label: "Dist", val: "9.1" },
+              { label: "Rail", val: "8.8" },
+              { label: "2031?", val: "7.2" }
+            ]
+          },
+          nfl: {
+            score: 87,
+            quote: "“Chicago market and dome checks the boxes, though brownfield cleanup timeline adds execution risk.”",
+            subs: [
+              { label: "Tax", val: "8.4" },
+              { label: "Cost", val: "8.2" },
+              { label: "2031?", val: "7.2" },
+              { label: "Diff", val: "6.8" },
+              { label: "Herit", val: "9.7" },
+              { label: "Fans", val: "8.9" }
+            ]
+          }
         },
         open: {
-          owner: [54, "“Hospital cleanup costs plus no winter dome events? That squeezes my luxury budget, George.”", "Dev: 8.5", "Roof: 3.8"],
-          fans: [81, "“South Side city vibe and 10/10 fight song, though winter winds off the lake will bite.”", "Song: 10.0", "View: 8.2"],
-          nfl: [56, "“No roof means no Super Bowl or Final Four bid for the league.”", "Dome: 3.5", "Site: 7.8"]
+          owner: {
+            score: 54,
+            quote: "“Hospital cleanup costs plus no winter dome events? That squeezes my luxury budget, George.”",
+            subs: [
+              { label: "Dev", val: "8.5" },
+              { label: "Util", val: "3.8" },
+              { label: "Diff", val: "6.4" },
+              { label: "Herit", val: "10.0" },
+              { label: "Costs", val: "5.5" },
+              { label: "Infra", val: "6.8" },
+              { label: "2031?", val: "7.5" }
+            ]
+          },
+          fans: {
+            score: 81,
+            quote: "“South Side city vibe and 10/10 fight song, though winter winds off the lake will bite.”",
+            subs: [
+              { label: "Park", val: "7.8" },
+              { label: "Cost", val: "8.2" },
+              { label: "View", val: "8.2" },
+              { label: "Herit", val: "10.0" },
+              { label: "Tax", val: "8.2" },
+              { label: "Spend", val: "8.0" },
+              { label: "Dist", val: "9.1" },
+              { label: "Rail", val: "8.8" },
+              { label: "2031?", val: "7.5" }
+            ]
+          },
+          nfl: {
+            score: 56,
+            quote: "“No roof means no Super Bowl or Final Four bid for the league.”",
+            subs: [
+              { label: "Tax", val: "8.4" },
+              { label: "Cost", val: "5.8" },
+              { label: "2031?", val: "7.5" },
+              { label: "Diff", val: "6.8" },
+              { label: "Herit", val: "9.5" },
+              { label: "Fans", val: "8.2" }
+            ]
+          }
         }
       },
       skylineSvg: `
@@ -1642,7 +1946,7 @@
         </svg>`
     },
     southworks: {
-      name: "U.S. Steel South Works",
+      name: "South Works",
       fullName: "U.S. Steel South Works (South Side Lakefront)",
       coords: [505, 316],
       charHeadline: "<span>U.S. Steel South Works:</span> Massive South Side lakefront acreage on Lake Michigan, but needs heavy brownfield cleanup &amp; new transit links.",
@@ -1693,14 +1997,88 @@
       ],
       sentiment: {
         domed: {
-          owner: [85, "“Huge lakefront land at South Works and a dome for winter concerts, George! Just don't make me pay $690M to clean up old steel slag.”", "Dev: 9.0", "Roof: 9.5"],
-          fans: [78, "“Lake Michigan views and 10/10 fight song pride, though getting out to South Works from da suburbs takes all afternoon!”", "Song: 10.0", "View: 8.8"],
-          nfl: [83, "“Big lakefront footprint and dome help, but distance from downtown hotels and transit buildout need work.”", "Dome: 9.6", "Access: 6.2"]
+          owner: {
+            score: 85,
+            quote: "“Huge lakefront land at South Works and a dome for winter concerts, George! Just don't make me pay $690M to clean up old steel slag.”",
+            subs: [
+              { label: "Dev", val: "9.0" },
+              { label: "Util", val: "9.5" },
+              { label: "Diff", val: "5.2" },
+              { label: "Herit", val: "10.0" },
+              { label: "Costs", val: "7.6" },
+              { label: "Infra", val: "4.8" },
+              { label: "2031?", val: "5.8" }
+            ]
+          },
+          fans: {
+            score: 78,
+            quote: "“Lake Michigan views and 10/10 fight song pride, though getting out to South Works from da suburbs takes all afternoon!”",
+            subs: [
+              { label: "Park", val: "8.5" },
+              { label: "Cost", val: "7.6" },
+              { label: "View", val: "8.8" },
+              { label: "Herit", val: "10.0" },
+              { label: "Tax", val: "7.9" },
+              { label: "Spend", val: "7.4" },
+              { label: "Dist", val: "5.6" },
+              { label: "Rail", val: "5.2" },
+              { label: "2031?", val: "5.8" }
+            ]
+          },
+          nfl: {
+            score: 83,
+            quote: "“Big lakefront footprint and dome help, but distance from downtown hotels and transit buildout need work.”",
+            subs: [
+              { label: "Tax", val: "8.1" },
+              { label: "Cost", val: "7.5" },
+              { label: "2031?", val: "5.8" },
+              { label: "Diff", val: "5.5" },
+              { label: "Herit", val: "9.5" },
+              { label: "Fans", val: "7.8" }
+            ]
+          }
         },
         open: {
-          owner: [53, "“Heavy mill cleanup plus no winter dome revenue? That takes a big bite out of my fur-coat fund.”", "Dev: 9.0", "Roof: 3.8"],
-          fans: [70, "“Right on Lake Michigan with 10/10 fight song pride, but lake winds off the water in December will freeze your socks off.”", "Song: 10.0", "View: 8.8"],
-          nfl: [52, "“No roof means no Super Bowl or Final Four bid for the league.”", "Dome: 3.5", "Access: 6.2"]
+          owner: {
+            score: 53,
+            quote: "“Heavy mill cleanup plus no winter dome revenue? That takes a big bite out of my fur-coat fund.”",
+            subs: [
+              { label: "Dev", val: "9.0" },
+              { label: "Util", val: "3.8" },
+              { label: "Diff", val: "5.2" },
+              { label: "Herit", val: "10.0" },
+              { label: "Costs", val: "5.0" },
+              { label: "Infra", val: "4.8" },
+              { label: "2031?", val: "6.2" }
+            ]
+          },
+          fans: {
+            score: 70,
+            quote: "“Right on Lake Michigan with 10/10 fight song pride, but lake winds off the water in December will freeze your socks off.”",
+            subs: [
+              { label: "Park", val: "8.5" },
+              { label: "Cost", val: "7.2" },
+              { label: "View", val: "8.8" },
+              { label: "Herit", val: "10.0" },
+              { label: "Tax", val: "7.9" },
+              { label: "Spend", val: "7.0" },
+              { label: "Dist", val: "5.6" },
+              { label: "Rail", val: "5.2" },
+              { label: "2031?", val: "6.2" }
+            ]
+          },
+          nfl: {
+            score: 52,
+            quote: "“No roof means no Super Bowl or Final Four bid for the league.”",
+            subs: [
+              { label: "Tax", val: "8.1" },
+              { label: "Cost", val: "5.2" },
+              { label: "2031?", val: "6.2" },
+              { label: "Diff", val: "5.5" },
+              { label: "Herit", val: "9.2" },
+              { label: "Fans", val: "7.1" }
+            ]
+          }
         }
       },
       skylineSvg: `
@@ -1765,14 +2143,88 @@
       ],
       sentiment: {
         domed: {
-          owner: [72, "“Indiana? George, my bespoke Maybach literally refuses to cross the Skyway, and the refinery smoke will ruin my mink!”", "Dev: 6.4", "Roof: 9.5"],
-          fans: [14, "“DA INDIANA BEARS?! Are you kiddin' me, George?! You can't sing 'Pride and joy of Illinois' next to a steel mill in Hammond!”", "Song: 0.0", "View: 1.0"],
-          nfl: [54, "“I love a $1 billion public subsidy as much as anyone, George, but moving the charter franchise out of Illinois with refinery views triggers a massive brand headache.”", "Dome: 8.8", "Optics: 2.0"]
+          owner: {
+            score: 72,
+            quote: "“Indiana? George, my bespoke Maybach literally refuses to cross the Skyway, and the refinery smoke will ruin my mink!”",
+            subs: [
+              { label: "Dev", val: "6.4" },
+              { label: "Util", val: "9.5" },
+              { label: "Diff", val: "4.5" },
+              { label: "Herit", val: "0.0" },
+              { label: "Costs", val: "8.8" },
+              { label: "Infra", val: "6.0" },
+              { label: "2031?", val: "7.8" }
+            ]
+          },
+          fans: {
+            score: 14,
+            quote: "“DA INDIANA BEARS?! Are you kiddin' me, George?! You can't sing 'Pride and joy of Illinois' next to a steel mill in Hammond!”",
+            subs: [
+              { label: "Park", val: "7.5" },
+              { label: "Cost", val: "4.0" },
+              { label: "View", val: "1.0" },
+              { label: "Herit", val: "0.0" },
+              { label: "Tax", val: "2.5" },
+              { label: "Spend", val: "3.8" },
+              { label: "Dist", val: "3.5" },
+              { label: "Rail", val: "3.0" },
+              { label: "2031?", val: "7.8" }
+            ]
+          },
+          nfl: {
+            score: 54,
+            quote: "“I love a $1 billion public subsidy as much as anyone, George, but moving the charter franchise out of Illinois with refinery views triggers a massive brand headache.”",
+            subs: [
+              { label: "Tax", val: "8.6" },
+              { label: "Cost", val: "8.2" },
+              { label: "2031?", val: "7.8" },
+              { label: "Diff", val: "5.0" },
+              { label: "Herit", val: "1.5" },
+              { label: "Fans", val: "2.2" }
+            ]
+          }
         },
         open: {
-          owner: [34, "“Nobody is moving to Indiana just to sit outside in lake-effect snow off Lake Michigan, George!”", "Dev: 6.4", "Roof: 3.8"],
-          fans: [8, "“Wrong state, 0.0 fight song score, no roof, refinery views, and Skyway toll traffic. Pure misery!”", "Song: 0.0", "View: 1.0"],
-          nfl: [28, "“Zero Super Bowl appeal and massive PR headache for the league.”", "Dome: 3.5", "Optics: 2.0"]
+          owner: {
+            score: 34,
+            quote: "“Nobody is moving to Indiana just to sit outside in lake-effect snow off Lake Michigan, George!”",
+            subs: [
+              { label: "Dev", val: "6.4" },
+              { label: "Util", val: "3.8" },
+              { label: "Diff", val: "4.5" },
+              { label: "Herit", val: "0.0" },
+              { label: "Costs", val: "4.0" },
+              { label: "Infra", val: "6.0" },
+              { label: "2031?", val: "8.0" }
+            ]
+          },
+          fans: {
+            score: 8,
+            quote: "“Wrong state, 0.0 fight song score, no roof, refinery views, and Skyway toll traffic. Pure misery!”",
+            subs: [
+              { label: "Park", val: "7.5" },
+              { label: "Cost", val: "3.5" },
+              { label: "View", val: "1.0" },
+              { label: "Herit", val: "0.0" },
+              { label: "Tax", val: "2.5" },
+              { label: "Spend", val: "3.2" },
+              { label: "Dist", val: "3.5" },
+              { label: "Rail", val: "3.0" },
+              { label: "2031?", val: "8.0" }
+            ]
+          },
+          nfl: {
+            score: 28,
+            quote: "“Zero Super Bowl appeal and massive PR headache for the league.”",
+            subs: [
+              { label: "Tax", val: "8.6" },
+              { label: "Cost", val: "4.2" },
+              { label: "2031?", val: "8.0" },
+              { label: "Diff", val: "5.0" },
+              { label: "Herit", val: "1.2" },
+              { label: "Fans", val: "1.8" }
+            ]
+          }
         }
       },
       skylineSvg: `
@@ -2059,10 +2511,10 @@
     const data = s.sentiment[currentRoof];
     const { penalty, shiftedCost } = getFamilyPenaltyInfo();
 
-    const baseOwnerVal = data.owner[0];
+    const baseOwnerVal = data.owner.score;
     const ownerVal = Math.max(8, baseOwnerVal - penalty);
-    const fanVal = data.fans[0];
-    const nflVal = data.nfl[0];
+    const fanVal = data.fans.score;
+    const nflVal = data.nfl.score;
 
     const weighted = Math.round(
       (ownerVal * 0.50) +
@@ -2105,31 +2557,25 @@
 
     const mikeQuote = penalty > 0
       ? `“Are you out of your mind, George?! If the Bears have to eat $${shiftedCost}M+ in roads and taxes ourselves, I have to sell two fur coats and cancel my Aspen chalet. Deal's off unless taxpayers pay!”`
-      : data.owner[1];
+      : data.owner.quote;
 
     applyMeter("sentOwner", ownerVal, mikeQuote);
-    applyMeter("sentFan", fanVal, data.fans[1]);
-    applyMeter("sentNfl", nflVal, data.nfl[1]);
+    applyMeter("sentFan", fanVal, data.fans.quote);
+    applyMeter("sentNfl", nflVal, data.nfl.quote);
 
     const penaltyTag = penalty > 0
       ? `<span class="sub-tag penalty">Cost Hit: -${penalty}</span>`
       : "";
 
-    document.getElementById("mccaskeyFactors").innerHTML = `
-      <span class="sub-tag orange">${data.owner[2]}</span>
-      <span class="sub-tag orange">${data.owner[3]}</span>
-      ${penaltyTag}
-    `;
+    document.getElementById("mccaskeyFactors").innerHTML =
+      data.owner.subs.map(item => `<span class="sub-tag orange">${item.label}: ${item.val}</span>`).join("") +
+      penaltyTag;
 
-    document.getElementById("fanFactors").innerHTML = `
-      <span class="sub-tag">${data.fans[2]}</span>
-      <span class="sub-tag">${data.fans[3]}</span>
-    `;
+    document.getElementById("fanFactors").innerHTML =
+      data.fans.subs.map(item => `<span class="sub-tag">${item.label}: ${item.val}</span>`).join("");
 
-    document.getElementById("nflFactors").innerHTML = `
-      <span class="sub-tag">${data.nfl[2]}</span>
-      <span class="sub-tag">${data.nfl[3]}</span>
-    `;
+    document.getElementById("nflFactors").innerHTML =
+      data.nfl.subs.map(item => `<span class="sub-tag">${item.label}: ${item.val}</span>`).join("");
 
     const roofLabel = currentRoof === "domed" ? "Domed Stadium" : "Open-Air Stadium";
     document.getElementById("locationStyleHeadline").innerHTML =
