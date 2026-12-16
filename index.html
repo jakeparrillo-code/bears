@@ -412,6 +412,7 @@
     .sent-note { font-size: 11px; color: #f1f5f9; line-height: 1.3; }
     .mccaskey-factors { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap; }
     .mc-tag { background: #0f233c; border: 1px solid var(--orange); color: #ffffff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+    .mc-tag.penalty { background: #450a0a; border-color: #f87171; color: #fecaca; }
 
     /* ELEVATED TAXPAYER TAB SPOTLIGHT */
     .taxpayer-spotlight { padding: 14px 16px 0 16px; }
@@ -535,6 +536,11 @@
       font-size: 12.5px;
       font-weight: 800;
       color: var(--navy);
+    }
+    .tax-alert-strip.revolt {
+      background: #fee2e2;
+      border-color: var(--red);
+      color: #7f1d1d;
     }
 
     /* GEORGE'S 8-MEMBER KITCHEN CABINET */
@@ -705,7 +711,7 @@
   <header>
     <div class="brand-text" onclick="goToStep(1)">
       <h1>Bear Down Where?</h1>
-      <p class="sub">You are George McCaskey. Where will the Bears call home?</p>
+      <p class="sub">Pick Your Stadium Style and Site and See What Happens</p>
     </div>
     <div class="header-actions">
       <button class="back-btn hidden" id="headerBackBtn" onclick="goToStep(1)">← Start Over</button>
@@ -724,12 +730,12 @@
         />
         <div class="george-hero-text">
           <span class="role-tag">Owner Simulator • Step 1 of 2</span>
-          <h2>You are George McCaskey. Where will the Bears call home?</h2>
+          <h2>You are George McCaskey. Pick a Site and See the Results</h2>
         </div>
       </div>
 
       <p class="lead">
-        For more than five years, the Bears have been trying to build a new stadium. They bought the Arlington Park property back in 2021, floated a lakefront dome, and watched Indiana enter the bidding war. Recently, the team set a mid-January deadline for final offers from cities. Your family, fans, the NFL and politicians all have opinions. But, it’s finally time to make the call.
+        For more than five years, the Bears have been trying to build a new stadium. Your family, fans, the NFL and politicians all have opinions. But, it’s finally time to make the call.
       </p>
 
       <div class="setup-group">
@@ -934,7 +940,7 @@
       </div>
     </div>
 
-    <!-- STAKEHOLDER SENTIMENT METER (3 COLUMNS: FAMILY, FANS, NFL — VIEW & SONG FACTORED INTO EACH) -->
+    <!-- STAKEHOLDER SENTIMENT METER (3 COLUMNS: FAMILY, FANS, NFL - VIEW & SONG FACTORED INTO EACH) -->
     <div class="sentiment-bar">
       <div class="sentiment-card">
         <div class="sentiment-header">
@@ -985,8 +991,8 @@
       <div class="tax-card-hero">
         <div class="tax-hero-top">
           <div>
-            <h2>💸 The Taxpayer Tab (What You're Asking the Public to Eat)</h2>
-            <p id="taxSubtitle">See what the Bears pay vs. what Illinois &amp; local taxpayers get stuck with under HB 881:</p>
+            <h2>💸 The Taxpayer Tab (Toggle Who Pays What)</h2>
+            <p id="taxSubtitle">Try flipping the subsidies below to "Bears Pay" and watch how your family reacts:</p>
           </div>
           <div class="tax-big-counter">
             <small id="taxCounterLabel">Total Illinois Taxpayer Bill</small>
@@ -1250,11 +1256,14 @@
       ],
       devNote: "Converts existing sea-of-asphalt lots into year-round housing and retail while tapping downtown's existing 45,000 hotel rooms.",
       infraCost: 120,
+      infraPenalty: 8,
       infraDesc: "Station platform & street upgrades on existing lines",
       infraTag: "~$120M Upgrade Ask (Saves ~$735M+)",
       starCost: 180,
+      starPenalty: 6,
       starTag: "~$180M Sales Tax Capture",
       exemptCost: 220,
+      exemptPenalty: 8,
       exemptDesc: "Chicago Stadium Authority owns stadium",
       exemptTag: "~$220M Local Tax Exemption",
       soldierCost: 600,
@@ -1335,11 +1344,14 @@
       ],
       devNote: "Strong real estate upside for the family, provided taxpayers cover ~$855M+ in surrounding roads, sewers, and STAR tax diversions.",
       infraCost: 855,
+      infraPenalty: 26,
       infraDesc: "Route 53 ramps, Metra expansion & water/sewer",
       infraTag: "~$855M State/Local Infrastructure Ask",
       starCost: 450,
+      starPenalty: 14,
       starTag: "~$450M Sales Taxes Diverted (40 Yrs)",
       exemptCost: 260,
+      exemptPenalty: 10,
       exemptDesc: "Arlington Heights Stadium Authority owns stadium",
       exemptTag: "~$260M Local Property Tax Shift",
       soldierCost: 600,
@@ -1409,11 +1421,14 @@
       ],
       devNote: "The family cannot build private hotels, apartments, or sportsbooks on public parkland, limiting revenue to inside the bowl.",
       infraCost: 1100,
+      infraPenalty: 30,
       infraDesc: "Lake Shore Drive rebuild & transit decks",
       infraTag: "~$1.1B+ Public Infrastructure Ask",
       starCost: 350,
+      starPenalty: 10,
       starTag: "~$350M Sales Tax Capture",
       exemptCost: 220,
+      exemptPenalty: 8,
       exemptDesc: "Public Parkland Lease / Tax Exemption",
       exemptTag: "~$220M Local Tax Shift",
       soldierCost: 600,
@@ -1484,11 +1499,14 @@
       ],
       devNote: "Indiana is offering aggressive public subsidies, but corporate suite buyers and sponsors sit 25+ miles away in downtown Chicago.",
       infraCost: 1000,
+      infraPenalty: 28,
       infraDesc: "Northwest Indiana Stadium Authority roads & rail",
       infraTag: "~$1.0B+ Paid by Indiana Taxpayers",
       starCost: 300,
+      starPenalty: 10,
       starTag: "~$300M Indiana Tax Capture",
       exemptCost: 200,
+      exemptPenalty: 8,
       exemptDesc: "Indiana Public Authority Tax Exemption",
       exemptTag: "~$200M Indiana Tax Break",
       soldierCost: 600,
@@ -1554,7 +1572,7 @@
   let hasVotedThisSession = false;
 
   try {
-    const saved = localStorage.getItem("bdw_george_v3");
+    const saved = localStorage.getItem("bdw_george_v4");
     if (saved) tallyState = JSON.parse(saved);
   } catch (e) {}
 
@@ -1606,7 +1624,7 @@
       hasVotedThisSession = true;
 
       try {
-        localStorage.setItem("bdw_george_v3", JSON.stringify(tallyState));
+        localStorage.setItem("bdw_george_v4", JSON.stringify(tallyState));
       } catch (e) {}
 
       if (GOOGLE_SCRIPT_URL) {
@@ -1722,8 +1740,7 @@
 
   function toggleCost(key) {
     costs[key] = !costs[key];
-    renderCosts();
-    renderReceipt();
+    renderAll();
   }
 
   function resetSim() {
@@ -1731,6 +1748,31 @@
     setRoof("domed", false);
     selectSite("bridgeport", false);
     goToStep(1);
+  }
+
+  function getFamilyPenaltyInfo() {
+    const s = SITES[currentSite];
+    let penalty = 0;
+    let shiftedCost = 0;
+    const shiftedItems = [];
+
+    if (!costs.infra) {
+      penalty += s.infraPenalty;
+      shiftedCost += s.infraCost;
+      shiftedItems.push(`~$${s.infraCost}M in roads/rail`);
+    }
+    if (!costs.star) {
+      penalty += s.starPenalty;
+      shiftedCost += s.starCost;
+      shiftedItems.push(`~$${s.starCost}M in sales-tax capture`);
+    }
+    if (!costs.exempt) {
+      penalty += s.exemptPenalty;
+      shiftedCost += s.exemptCost;
+      shiftedItems.push(`~$${s.exemptCost}M in property taxes`);
+    }
+
+    return { penalty, shiftedCost, shiftedItems };
   }
 
   function renderUtilization() {
@@ -1762,12 +1804,13 @@
   function renderSentiment() {
     const s = SITES[currentSite];
     const data = s.sentiment[currentRoof];
+    const { penalty, shiftedCost, shiftedItems } = getFamilyPenaltyInfo();
 
-    const ownerVal = data.owner[0];
+    const baseOwnerVal = data.owner[0];
+    const ownerVal = Math.max(8, baseOwnerVal - penalty);
     const fanVal = data.fans[0];
     const nflVal = data.nfl[0];
 
-    // Overall weighted score: 50% Family, 25% Bears Fans, 25% The NFL (with View + Fight Song already factored into each score)
     const weighted = Math.round(
       (ownerVal * 0.50) +
       (fanVal * 0.25) +
@@ -1787,15 +1830,24 @@
       document.getElementById(prefix + "Note").textContent = note;
     };
 
-    applyMeter("sentOwner", ownerVal, data.owner[1]);
+    const ownerNote = penalty > 0
+      ? `Family revolt (-${penalty} pts): Making the Bears eat $${shiftedCost}M+ (${shiftedItems.join(", ")}) kills the family's return on investment.`
+      : data.owner[1];
+
+    applyMeter("sentOwner", ownerVal, ownerNote);
     applyMeter("sentFan", fanVal, data.fans[1]);
     applyMeter("sentNfl", nflVal, data.nfl[1]);
+
+    const penaltyTag = penalty > 0
+      ? `<span class="mc-tag penalty">🚨 Private Cost Hit: -${penalty} pts</span>`
+      : "";
 
     document.getElementById("mccaskeyFactors").innerHTML = `
       <span class="mc-tag">🏗️ ${data.owner[2]}</span>
       <span class="mc-tag">📅 ${data.owner[3]}</span>
       <span class="mc-tag">🏙️ View: ${s.viewScore}</span>
       <span class="mc-tag">🎺 Song: ${s.songScore}</span>
+      ${penaltyTag}
     `;
 
     document.getElementById("sentContextLabel").textContent = `${s.name} • ${currentRoof === "domed" ? "Domed Stadium" : "Open-Air"}`;
@@ -1803,11 +1855,19 @@
 
   function renderCosts() {
     const s = SITES[currentSite];
+    const { penalty, shiftedCost, shiftedItems } = getFamilyPenaltyInfo();
+
     document.getElementById("infraDesc").textContent = s.infraDesc;
-    document.getElementById("infraCostTag").textContent = s.infraTag;
-    document.getElementById("starCostTag").textContent = s.starTag;
+    document.getElementById("infraCostTag").textContent = costs.infra
+      ? s.infraTag
+      : `Bears Absorb ~$${s.infraCost}M (-${s.infraPenalty} Family pts)`;
+    document.getElementById("starCostTag").textContent = costs.star
+      ? s.starTag
+      : `Bears Forgo ~$${s.starCost}M (-${s.starPenalty} Family pts)`;
     document.getElementById("constDesc").textContent = s.exemptDesc;
-    document.getElementById("constCostTag").textContent = s.exemptTag;
+    document.getElementById("constCostTag").textContent = costs.exempt
+      ? s.exemptTag
+      : `Bears Pay ~$${s.exemptCost}M Tax (-${s.exemptPenalty} Family pts)`;
 
     const btnInfra = document.getElementById("btnInfra");
     const btnStar = document.getElementById("btnStar");
@@ -1841,7 +1901,40 @@
 
     const formatted = total >= 1000 ? "$" + (total / 1000).toFixed(2) + "B" : "$" + total + "M";
     document.getElementById("totalPublicHit").textContent = formatted;
-    document.getElementById("dealAlert").textContent = s.dealAlert;
+
+    const alertBox = document.getElementById("dealAlert");
+    if (penalty > 0) {
+      alertBox.className = "tax-alert-strip revolt";
+      alertBox.textContent = `🚨 Family Pushback (-${penalty} Family pts): Shifting ${shiftedItems.join(" + ")} ($${shiftedCost}M+ total) onto the Bears kills the ownership math. Your Brother Michael says the deal is dead unless taxpayers cover it.`;
+    } else {
+      alertBox.className = "tax-alert-strip";
+      alertBox.textContent = s.dealAlert;
+    }
+  }
+
+  function renderAdvisors() {
+    const s = SITES[currentSite];
+    const { penalty, shiftedCost } = getFamilyPenaltyInfo();
+
+    const advisorsList = s.advisors.map(a => {
+      if (a.face === "mike" && penalty > 0) {
+        return {
+          ...a,
+          text: `Are you out of your mind, George?! If the Bears have to eat $${shiftedCost}M+ in roads and taxes ourselves, I have to sell two fur coats and cancel my Aspen chalet. Deal's off unless taxpayers pay!`
+        };
+      }
+      return a;
+    });
+
+    document.getElementById("advisorList").innerHTML = advisorsList.map(a => `
+      <div class="advisor-box ${a.highlight ? 'highlight-mike' : ''}">
+        <div class="advisor-face">${FACES[a.face] || FACES.dot}</div>
+        <div class="advisor-body">
+          <strong>${a.role}</strong>
+          <p>“${a.text}”</p>
+        </div>
+      </div>
+    `).join("");
   }
 
   function renderReceipt() {
@@ -1910,16 +2003,6 @@
     document.getElementById("currentVoteSummary").textContent = `${s.shortName} • ${roofName}`;
     document.getElementById("cabinetSitePill").textContent = `Advising on: ${s.shortName}`;
 
-    document.getElementById("advisorList").innerHTML = s.advisors.map(a => `
-      <div class="advisor-box ${a.highlight ? 'highlight-mike' : ''}">
-        <div class="advisor-face">${FACES[a.face] || FACES.dot}</div>
-        <div class="advisor-body">
-          <strong>${a.role}</strong>
-          <p>“${a.text}”</p>
-        </div>
-      </div>
-    `).join("");
-
     document.getElementById("devBadge").textContent = `Score: ${s.devScore}`;
     document.getElementById("devScoreNum").textContent = s.devScore;
     document.getElementById("devHeadline").textContent = s.devHeadline;
@@ -1948,6 +2031,7 @@
     renderUtilization();
     renderSentiment();
     renderCosts();
+    renderAdvisors();
     renderTallyBoard();
     renderReceipt();
   }
