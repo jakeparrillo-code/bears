@@ -34,36 +34,16 @@
       line-height: 1.35;
       padding: 8px;
       min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
     }
 
     .app-wrap {
       max-width: 960px;
-      width: 100%;
       margin: 0 auto;
       background: var(--paper);
       border: 4px solid var(--navy);
       box-shadow: 6px 6px 0px var(--navy);
       border-radius: 14px;
       overflow: hidden;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 0;
-        background-image: none;
-        background-color: var(--navy);
-      }
-      .app-wrap {
-        border-width: 0;
-        border-radius: 0;
-        box-shadow: none;
-        min-height: 100dvh;
-      }
     }
 
     .hidden { display: none !important; }
@@ -121,22 +101,14 @@
     .share-top-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px #000000; }
 
     @media (max-width: 600px) {
-      header {
-        padding: 8px 12px;
-      }
-      .brand-text p.sub {
-        display: none !important;
-      }
+      header { padding: 8px 12px; }
+      .brand-text p.sub { display: none !important; }
     }
 
-    /* STEP 1: FULL-VIEWPORT MOBILE PICKER (SITE -> ROOF STYLE -> BUILD IT) */
+    /* STEP 1: COMPACT PICKER (SITE -> ROOF STYLE -> BUILD IT) */
     .step-one-screen {
-      padding: 16px 14px 20px;
+      padding: 16px;
       background: var(--navy-light);
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
     }
     .step-intro-card {
       max-width: 680px;
@@ -145,39 +117,24 @@
       background: #ffffff;
       border: 3px solid var(--navy);
       box-shadow: 5px 5px 0px var(--navy);
-      border-radius: 14px;
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    @media (max-width: 600px) {
-      .step-one-screen {
-        padding: 12px;
-        justify-content: stretch;
-      }
-      .step-intro-card {
-        flex: 1;
-        padding: 18px 14px;
-        gap: 18px;
-      }
+      border-radius: 12px;
+      padding: 16px;
     }
 
     .george-hero {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       background: var(--navy);
       color: #ffffff;
       border: 3px solid var(--orange);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
     }
     .george-photo {
-      width: 92px;
-      height: 70px;
+      width: 80px;
+      height: 60px;
       border-radius: 8px;
       border: 2px solid #ffffff;
       background: #1e3a5f;
@@ -189,46 +146,46 @@
       display: inline-block;
       background: var(--orange);
       color: #ffffff;
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
     .george-hero-text h2 {
-      font-size: clamp(19px, 5vw, 24px);
+      font-size: clamp(16px, 4.2vw, 21px);
       font-weight: 900;
       line-height: 1.15;
       color: #ffffff;
     }
 
-    .setup-group { margin-bottom: 0; }
+    .setup-group { margin-bottom: 14px; }
     .ctrl-label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--navy);
     }
 
     .home-site-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
     @media (max-width: 600px) {
-      .home-site-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .home-site-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .home-site-btn {
       background: #ffffff;
       border: 3px solid var(--navy);
       box-shadow: var(--shadow-sm);
-      border-radius: 10px;
-      padding: 15px 10px;
+      border-radius: 8px;
+      padding: 11px 8px;
       text-align: center;
       cursor: pointer;
       transition: all 0.1s;
@@ -241,19 +198,19 @@
     }
     .home-site-btn strong {
       display: block;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.2;
     }
 
-    .roof-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .roof-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .roof-btn {
-      padding: 14px 10px;
-      font-size: 15.5px;
+      padding: 10px 8px;
+      font-size: 13.5px;
       font-weight: 900;
       border: 3px solid var(--navy);
       box-shadow: var(--shadow-sm);
-      border-radius: 10px;
+      border-radius: 8px;
       background: #ffffff;
       color: var(--navy);
       cursor: pointer;
@@ -261,27 +218,28 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
     }
     .roof-btn.active { background: var(--navy); color: #ffffff; box-shadow: 0 0 0 2px var(--orange); }
 
     .cta-next-btn {
       width: 100%;
+      margin-top: 2px;
       background: var(--orange);
       color: #ffffff;
       border: 3px solid var(--navy);
       box-shadow: 4px 4px 0px var(--navy);
-      padding: 17px 16px;
-      font-size: 19px;
+      padding: 14px 16px;
+      font-size: 17px;
       font-weight: 900;
-      border-radius: 12px;
+      border-radius: 10px;
       cursor: pointer;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
     .cta-next-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--navy); }
 
-    /* STEP 2: COMPACT SCOREBOARD + 6-ACROSS PICKER */
+    /* STEP 2: SCOREBOARD + 6-ACROSS PICKER */
     .sentiment-bar { padding: 8px 10px 0 10px; }
     .sentiment-card {
       background: var(--navy);
@@ -769,7 +727,7 @@
     </div>
   </header>
 
-  <!-- STEP 1: FULL-VIEWPORT MOBILE PICKER (SITE -> ROOF STYLE -> BUILD IT) -->
+  <!-- STEP 1: COMPACT PICKER (SITE -> ROOF STYLE -> BUILD IT) -->
   <section id="step1Screen" class="step-one-screen">
     <div class="step-intro-card">
       <div class="george-hero">
@@ -812,11 +770,11 @@
         <span class="ctrl-label">2. Pick Your Roof Style:</span>
         <div class="roof-toggle">
           <button class="roof-btn active" id="btnDomed" onclick="setRoof('domed', false)">
-            <svg width="24" height="18" viewBox="0 0 24 18"><path d="M2,14 C2,4 22,4 22,14 Z" fill="#ffffff" stroke="#e85d1a" stroke-width="2"/><rect x="1" y="13" width="22" height="4" rx="1" fill="#e85d1a"/></svg>
+            <svg width="22" height="17" viewBox="0 0 24 18"><path d="M2,14 C2,4 22,4 22,14 Z" fill="#ffffff" stroke="#e85d1a" stroke-width="2"/><rect x="1" y="13" width="22" height="4" rx="1" fill="#e85d1a"/></svg>
             <span>Domed</span>
           </button>
           <button class="roof-btn" id="btnOpen" onclick="setRoof('open', false)">
-            <svg width="24" height="18" viewBox="0 0 24 18"><ellipse cx="12" cy="9" rx="10" ry="5" fill="#2b9348" stroke="#e85d1a" stroke-width="2"/><path d="M2,9 L2,14 C2,17 22,17 22,14 L22,9" fill="none" stroke="#e85d1a" stroke-width="2"/></svg>
+            <svg width="22" height="17" viewBox="0 0 24 18"><ellipse cx="12" cy="9" rx="10" ry="5" fill="#2b9348" stroke="#e85d1a" stroke-width="2"/><path d="M2,9 L2,14 C2,17 22,17 22,14 L22,9" fill="none" stroke="#e85d1a" stroke-width="2"/></svg>
             <span>Open-Air</span>
           </button>
         </div>
