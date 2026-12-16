@@ -1,13 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Bear Down Where? — Chicago Stadium &amp; Taxpayer Simulator</title>
-  <meta name="description" content="Pick the site, choose style and see who gets stuck with the bill." />
-  <meta property="og:title" content="Bear Down Where? — Make the Call on the Next Stadium" />
-  <meta property="og:description" content="Pick the site, choose style and see who gets stuck with the bill." />
+  <title>Bear Down Where? — Be George McCaskey &amp; Make the Stadium Call</title>
+  <meta name="description" content="You are George McCaskey. Pick the stadium site, choose Domed or Open-Air, check the taxpayer tab, and see what the family, fans, and NFL think." />
+  <meta property="og:title" content="Bear Down Where? — You Are George McCaskey" />
+  <meta property="og:description" content="Step into George McCaskey's shoes. Pick the new Bears stadium site, choose the roof, and see who gets stuck with the taxpayer bill." />
   <meta property="og:url" content="https://beardownwhere.com" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f233c'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='15' transform='rotate(-30 32 32)' fill='%23e85d1a' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M21 38 L43 26' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 31 L29 36 M32 28 L35 33 M38 25 L41 30' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -102,8 +101,8 @@
     }
     .share-top-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px #000000; }
 
-    /* STEP 1: HOME SCREEN */
-    .step-one-screen { padding: 24px 20px 28px 20px; background: var(--navy-light); }
+    /* STEP 1: GEORGE MCCASKEY HOME SCREEN */
+    .step-one-screen { padding: 26px 20px 30px 20px; background: var(--navy-light); }
     .step-intro-card {
       max-width: 640px;
       margin: 0 auto;
@@ -111,51 +110,75 @@
       border: 4px solid var(--navy);
       box-shadow: 6px 6px 0px var(--navy);
       border-radius: 14px;
-      padding: 20px;
+      padding: 22px;
     }
-    .step-badge {
+
+    .george-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--navy);
+      color: #ffffff;
+      border: 3px solid var(--orange);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .george-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      border: 3px solid #ffffff;
+      background: #ffffff;
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .george-hero-text .role-tag {
       display: inline-block;
       background: var(--orange);
       color: #ffffff;
-      border: 2px solid var(--navy);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
       text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 99px;
-      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
     }
-    .step-intro-card h2 { font-size: clamp(20px, 4vw, 26px); font-weight: 900; line-height: 1.2; margin-bottom: 6px; }
-    .step-intro-card p.lead { font-size: 14px; color: #334155; margin-bottom: 18px; }
-    .setup-group { margin-bottom: 16px; }
+    .george-hero-text h2 {
+      font-size: clamp(19px, 4vw, 24px);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .step-intro-card p.lead {
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+    .setup-group { margin-bottom: 18px; }
     .ctrl-label {
       font-size: 12px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       color: var(--navy);
-    }
-    .city-select {
-      width: 100%;
-      padding: 11px 12px;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--navy);
-      background: #ffffff;
-      border: 3px solid var(--navy);
-      border-radius: 8px;
-      cursor: pointer;
     }
     .roof-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .roof-btn {
-      padding: 14px 10px;
-      font-size: 14px;
+      padding: 16px 10px;
+      font-size: 15px;
       font-weight: 900;
       border: 3px solid var(--navy);
       box-shadow: var(--shadow-sm);
-      border-radius: 8px;
+      border-radius: 10px;
       background: #ffffff;
       color: var(--navy);
       cursor: pointer;
@@ -166,13 +189,13 @@
       justify-content: center;
       gap: 6px;
     }
-    .roof-btn.active { background: var(--navy); color: #ffffff; box-shadow: 0 0 0 2px var(--orange); }
+    .roof-btn.active { background: var(--navy); color: #ffffff; box-shadow: 0 0 0 3px var(--orange); }
     .roof-btn.active small { color: var(--orange); }
     .roof-btn small { font-size: 11px; font-weight: 700; color: #475569; }
 
     .cta-next-btn {
       width: 100%;
-      margin-top: 8px;
+      margin-top: 6px;
       background: var(--orange);
       color: #ffffff;
       border: 3px solid var(--navy);
@@ -187,14 +210,14 @@
     }
     .cta-next-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0px var(--navy); }
 
-    /* STEP 2: SITE PICKER BAR (BEARS COLORS ONLY) */
+    /* STEP 2: GEORGE'S DECISION ROOM */
     .step-two-bar { background: #ffffff; padding: 14px 16px; border-bottom: 4px solid var(--navy); }
     .profile-summary-strip {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       background: var(--navy-light);
       border: 2px solid var(--navy);
       border-radius: 8px;
@@ -203,17 +226,31 @@
       font-size: 12px;
       font-weight: 800;
     }
-    .edit-link-btn {
-      background: var(--navy);
-      color: #ffffff;
-      border: 2px solid var(--orange);
-      border-radius: 5px;
-      padding: 5px 10px;
-      font-size: 11px;
+    .strip-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .strip-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .quick-roof-switch {
+      display: inline-flex;
+      background: #ffffff;
+      border: 2px solid var(--navy);
+      border-radius: 7px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .quick-roof-btn {
+      border: none;
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 11.5px;
       font-weight: 900;
+      padding: 6px 11px;
       cursor: pointer;
       text-transform: uppercase;
     }
+    .quick-roof-btn + .quick-roof-btn { border-left: 2px solid var(--navy); }
+    .quick-roof-btn.active { background: var(--navy); color: #ffffff; }
+    .quick-roof-btn.active span { color: var(--orange); }
+
     .site-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     @media (max-width: 680px) { .site-grid { grid-template-columns: repeat(2, 1fr); } }
     .site-btn {
@@ -336,6 +373,114 @@
     .mccaskey-factors { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
     .mc-tag { background: #0f233c; border: 1px solid var(--orange); color: #ffffff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
 
+    /* ELEVATED TAXPAYER TAB SPOTLIGHT */
+    .taxpayer-spotlight { padding: 14px 16px 0 16px; }
+    .tax-card-hero {
+      background: #ffffff;
+      border: 4px solid var(--navy);
+      box-shadow: 6px 6px 0px var(--orange);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .tax-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 3px solid var(--navy);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .tax-hero-top h2 {
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .tax-hero-top p {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+    }
+    .tax-big-counter {
+      background: var(--navy);
+      color: #ffffff;
+      border: 3px solid var(--orange);
+      border-radius: 10px;
+      padding: 10px 16px;
+      text-align: right;
+    }
+    .tax-big-counter small {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      letter-spacing: 0.05em;
+    }
+    .tax-big-counter .big-num {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1.1;
+    }
+
+    .tax-levers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .tax-levers-grid { grid-template-columns: 1fr; }
+    }
+    .tax-lever-box {
+      background: var(--navy-light);
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .lever-text strong { display: block; font-size: 13px; color: var(--navy); }
+    .lever-text span { font-size: 11px; color: #475569; display: block; }
+    .lever-cost-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--orange-dark);
+    }
+
+    .switch-btn {
+      min-width: 124px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      border: 2px solid var(--navy);
+      border-radius: 6px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+    .switch-btn.taxpayer { background: var(--orange); color: #ffffff; }
+    .switch-btn.private { background: #ffffff; color: var(--navy); }
+    .switch-btn.locked { background: #e2e8f0; color: var(--navy); cursor: default; }
+
+    .tax-alert-strip {
+      margin-top: 12px;
+      background: var(--orange-tint);
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
     /* YOUR KITCHEN CABINET */
     .cabinet-section { padding: 14px 16px 0 16px; }
     .cabinet-card { background: #ffffff; border: var(--border); box-shadow: var(--shadow); border-radius: 12px; padding: 14px; }
@@ -410,52 +555,6 @@
       white-space: nowrap;
     }
 
-    /* TAXPAYER TAB */
-    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #cbd5e1; gap: 8px; }
-    .toggle-row:last-of-type { border-bottom: none; }
-    .toggle-info strong { display: block; font-size: 13px; }
-    .toggle-info span { font-size: 11px; color: #475569; }
-    .switch-btn {
-      min-width: 118px;
-      padding: 6px 8px;
-      font-size: 11px;
-      font-weight: 900;
-      border: 2px solid var(--navy);
-      border-radius: 6px;
-      cursor: pointer;
-      text-transform: uppercase;
-      box-shadow: var(--shadow-sm);
-    }
-    .switch-btn.taxpayer { background: var(--orange); color: #ffffff; }
-    .switch-btn.private { background: #ffffff; color: var(--navy); }
-    .switch-btn.locked { background: var(--navy-light); color: var(--navy); cursor: default; }
-
-    .bill-total-box {
-      margin-top: 10px;
-      background: var(--navy);
-      color: #ffffff;
-      border-radius: 8px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .bill-total-box .amount { font-size: 24px; font-weight: 900; color: var(--orange); }
-
-    .lifetime-box {
-      margin-top: 8px;
-      background: var(--orange-tint);
-      border: 2px solid var(--navy);
-      border-radius: 8px;
-      padding: 8px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .lifetime-box .lt-val { font-size: 16px; font-weight: 900; color: var(--orange-dark); }
     .alert-banner { margin-top: 10px; background: var(--navy-light); border: 2px solid var(--navy); border-radius: 6px; padding: 8px 10px; font-size: 12px; font-weight: 700; }
 
     /* TRANSPORT & DEV */
@@ -503,7 +602,7 @@
     .lyric-line { font-family: Georgia, serif; font-style: italic; font-size: 13px; background: #ffffff; border-left: 4px solid var(--orange); padding: 6px 8px; }
     .lyric-strike { text-decoration: line-through; color: var(--red); font-weight: bold; }
 
-    /* TALLY BOARD */
+    /* INSIDE GEORGE'S BRAIN TALLY BOARD */
     .tally-section { padding: 0 16px 16px 16px; }
     .tally-card { background: #ffffff; border: var(--border); box-shadow: var(--shadow); border-radius: 12px; padding: 16px; }
     .tally-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 2px solid var(--navy); padding-bottom: 10px; margin-bottom: 14px; }
@@ -554,43 +653,50 @@
   <header>
     <div class="brand-text" onclick="goToStep(1)">
       <h1>Bear Down Where?</h1>
-      <p class="sub">Pick the site, choose style and see who gets stuck with the bill.</p>
+      <p class="sub">You are George McCaskey. Make the call—and see who gets stuck with the bill.</p>
     </div>
     <div class="header-actions">
-      <button class="back-btn hidden" id="headerBackBtn" onclick="goToStep(1)">← Step 1: Setup</button>
-      <button class="share-top-btn hidden" id="headerShareBtn" onclick="copyGroupChatReceipt()">📲 Share Receipt</button>
+      <button class="back-btn hidden" id="headerBackBtn" onclick="goToStep(1)">← Owner Intro</button>
+      <button class="share-top-btn hidden" id="headerShareBtn" onclick="copyGroupChatReceipt()">📲 Share George's Call</button>
     </div>
   </header>
 
-  <!-- STEP 1: HOME PAGE -->
+  <!-- STEP 1: GEORGE MCCASKEY OWNER INTRO -->
   <section id="step1Screen" class="step-one-screen">
     <div class="step-intro-card">
-      <span class="step-badge">Step 1 of 2 • Set Your Profile</span>
-      <h2>Before you place the stadium, tell us who’s paying.</h2>
-      <p class="lead">Your hometown, age, and stadium style determine your local bond exposure, lifetime tax hit, and Super Bowl eligibility.</p>
-
-      <div class="setup-group">
-        <label class="ctrl-label" for="homeCity">1. Where Do You Live?</label>
-        <select id="homeCity" class="city-select" onchange="updateTaxpayerProfile()">
-          <option value="chicago">Chicago (City Taxpayer)</option>
-          <option value="arlington">Arlington Heights (Village Taxpayer)</option>
-          <option value="other_il">Other Illinois Suburb / Downstate</option>
-          <option value="indiana">Indiana / Out of State</option>
-        </select>
+      <div class="george-hero">
+        <div class="george-avatar" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 60 60">
+            <rect width="60" height="60" fill="#eef4fa"/>
+            <!-- Suit & Orange Tie -->
+            <path d="M12,58 C15,42 45,42 48,58" fill="#0f233c"/>
+            <polygon points="30,42 26,56 34,56" fill="#e85d1a"/>
+            <polygon points="24,42 30,48 36,42" fill="#ffffff"/>
+            <!-- Head & Hair -->
+            <circle cx="30" cy="25" r="13" fill="#fed7aa" stroke="#0f233c" stroke-width="2.2"/>
+            <path d="M17,22 C17,11 43,11 43,22 C41,16 19,16 17,22 Z" fill="#94a3b8" stroke="#0f233c" stroke-width="1.8"/>
+            <!-- Glasses -->
+            <rect x="21" y="22" width="7" height="5" rx="1" fill="none" stroke="#0f233c" stroke-width="1.8"/>
+            <rect x="32" y="22" width="7" height="5" rx="1" fill="none" stroke="#0f233c" stroke-width="1.8"/>
+            <line x1="28" y1="24" x2="32" y2="24" stroke="#0f233c" stroke-width="1.8"/>
+            <circle cx="24.5" cy="24.5" r="1.2" fill="#0f233c"/>
+            <circle cx="35.5" cy="24.5" r="1.2" fill="#0f233c"/>
+            <!-- Friendly Smile -->
+            <path d="M25,31 Q30,35 35,31" fill="none" stroke="#0f233c" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="george-hero-text">
+          <span class="role-tag">Owner Simulator • Step 1 of 2</span>
+          <h2>You are George McCaskey.</h2>
+        </div>
       </div>
 
-      <div class="setup-group">
-        <label class="ctrl-label" for="userAge">2. Your Age Bracket (For Lifetime Tax Impact)</label>
-        <select id="userAge" class="city-select" onchange="updateTaxpayerProfile()">
-          <option value="25">18–29 (55+ Years of Taxes Ahead)</option>
-          <option value="38" selected>30–44 (40+ Years of Taxes Ahead)</option>
-          <option value="52">45–59 (25+ Years of Taxes Ahead)</option>
-          <option value="68">60+ (15+ Years of Taxes Ahead)</option>
-        </select>
-      </div>
+      <p class="lead">
+        Springfield just passed the Municipal Stadium Authority Act, and Indiana is dangling $1B+ across the border. Everyone has an opinion—your fellow family members, Bears fans, and the NFL—but <strong>you ultimately make the call</strong>.
+      </p>
 
       <div class="setup-group">
-        <span class="ctrl-label">3. Choose Stadium Style</span>
+        <span class="ctrl-label">First, Choose Your Stadium Style:</span>
         <div class="roof-toggle">
           <button class="roof-btn active" id="btnDomed" onclick="setRoof('domed', false)">
             <svg width="28" height="22" viewBox="0 0 24 18"><path d="M2,14 C2,4 22,4 22,14 Z" fill="#ffffff" stroke="#e85d1a" stroke-width="2"/><rect x="1" y="13" width="22" height="4" rx="1" fill="#e85d1a"/></svg>
@@ -609,15 +715,23 @@
     </div>
   </section>
 
-  <!-- STEP 2: SIMULATOR SCREEN -->
+  <!-- STEP 2: GEORGE'S DECISION ROOM -->
   <div id="step2Screen" class="hidden">
     <div class="step-two-bar">
       <div class="profile-summary-strip">
-        <span id="profileSummaryText">Chicago Taxpayer • Age 30–44 • Domed Stadium</span>
-        <button class="edit-link-btn" onclick="goToStep(1)">✏️ Edit Setup</button>
+        <div class="strip-left">
+          <span>👔 Playing as: <strong>George McCaskey (Chairman)</strong></span>
+        </div>
+        <div class="strip-right">
+          <span style="font-size:11px; text-transform:uppercase; color:#475569;">Style:</span>
+          <div class="quick-roof-switch" role="group" aria-label="Stadium Style Toggle">
+            <button class="quick-roof-btn active" id="quickDomed" onclick="setRoof('domed', true)"><span>🏟️</span> Domed</button>
+            <button class="quick-roof-btn" id="quickOpen" onclick="setRoof('open', true)"><span>❄️</span> Open-Air</button>
+          </div>
+        </div>
       </div>
 
-      <span class="ctrl-label">Drop the Stadium on One of the 4 Sites:</span>
+      <span class="ctrl-label">George, Where Are You Moving the Bears?</span>
       <div class="site-grid" id="siteGrid">
         <button class="site-btn active" data-site="arlington" onclick="selectSite('arlington')">
           <span class="site-title">Arlington Heights</span>
@@ -761,17 +875,17 @@
       </div>
     </div>
 
-    <!-- STAKEHOLDER SENTIMENT METER -->
+    <!-- STAKEHOLDER SENTIMENT METER (FAMILY, FANS, NFL) -->
     <div class="sentiment-bar">
       <div class="sentiment-card">
         <div class="sentiment-header">
           <div>
-            <div class="sentiment-title">Stakeholder Sentiment Meter</div>
+            <div class="sentiment-title">Who Backs Your Call, George?</div>
             <div style="font-size:11px; color:#cbd5e1;" id="sentContextLabel">Arlington Heights • Domed Stadium</div>
           </div>
           <div class="overall-pill">
             <div>
-              <small>OVERALL WEIGHTED SCORE</small>
+              <small>OVERALL WEIGHTED APPROVAL</small>
               <span id="overallWeightedScore">85 / 100</span>
             </div>
           </div>
@@ -780,10 +894,10 @@
         <div class="sentiment-grid">
           <div class="sent-item">
             <div class="sent-head">
-              <span>🐻 McCaskey Family <span class="sent-weight">(50%)</span></span>
-              <span class="sent-score" id="sentOwnerScore">92 / 100</span>
+              <span>👨‍👩‍👧‍👦 Fellow Family Members <span class="sent-weight">(50%)</span></span>
+              <span class="sent-score" id="sentOwnerScore">94 / 100</span>
             </div>
-            <div class="sent-track"><div class="sent-fill" id="sentOwnerFill" style="width:92%; background:#2ecc71;"></div></div>
+            <div class="sent-track"><div class="sent-fill" id="sentOwnerFill" style="width:94%; background:#2ecc71;"></div></div>
             <div class="sent-note" id="sentOwnerNote"></div>
             <div class="mccaskey-factors" id="mccaskeyFactors"></div>
           </div>
@@ -807,12 +921,68 @@
       </div>
     </div>
 
+    <!-- PROMINENT TAXPAYER TAB & PUBLIC SUBSIDY TRACKER -->
+    <div class="taxpayer-spotlight">
+      <div class="tax-card-hero">
+        <div class="tax-hero-top">
+          <div>
+            <h2>💸 The Taxpayer Tab (What You're Asking the Public to Eat)</h2>
+            <p id="taxSubtitle">HB 881 bars direct state stadium construction cash—so toggle who pays the hidden infrastructure &amp; tax bills:</p>
+          </div>
+          <div class="tax-big-counter">
+            <small id="taxCounterLabel">Total Taxpayer Bill</small>
+            <div class="big-num" id="totalPublicHit">$2.17B</div>
+          </div>
+        </div>
+
+        <div class="tax-levers-grid">
+          <div class="tax-lever-box">
+            <div class="lever-text">
+              <strong>1. New Roads, Ramps &amp; Rail</strong>
+              <span id="infraDesc">Route 53 ramps, Metra &amp; water/sewer</span>
+              <span class="lever-cost-tag" id="infraCostTag">~$855M State/Local Infrastructure Ask</span>
+            </div>
+            <button class="switch-btn taxpayer" id="btnInfra" onclick="toggleCost('infra')">Taxpayers Pay</button>
+          </div>
+
+          <div class="tax-lever-box">
+            <div class="lever-text">
+              <strong>2. HB 881 Sales Tax Capture</strong>
+              <span>Diverts surrounding retail &amp; entertainment taxes</span>
+              <span class="lever-cost-tag" id="starCostTag">~$450M Diverted Over 40 Years</span>
+            </div>
+            <button class="switch-btn taxpayer" id="btnStar" onclick="toggleCost('star')">Diverted</button>
+          </div>
+
+          <div class="tax-lever-box">
+            <div class="lever-text">
+              <strong>3. Local Property Tax Exemption</strong>
+              <span id="constDesc">Municipal Stadium Authority owns stadium</span>
+              <span class="lever-cost-tag" id="constCostTag">~$260M Local Tax Shift</span>
+            </div>
+            <button class="switch-btn taxpayer" id="btnExempt" onclick="toggleCost('exempt')">Tax-Exempt</button>
+          </div>
+
+          <div class="tax-lever-box">
+            <div class="lever-text">
+              <strong>4. Old Soldier Field Debt</strong>
+              <span>Unpaid 2003 renovation bonds left behind</span>
+              <span class="lever-cost-tag">~$600M+ Remaining Balance</span>
+            </div>
+            <button class="switch-btn taxpayer" id="btnSoldier" onclick="toggleCost('soldier')">Taxpayers Eat It</button>
+          </div>
+        </div>
+
+        <div class="tax-alert-strip" id="dealAlert"></div>
+      </div>
+    </div>
+
     <!-- YOUR KITCHEN CABINET -->
     <div class="cabinet-section">
       <div class="cabinet-card">
         <div class="cabinet-header">
-          <h2>Your Kitchen Cabinet</h2>
-          <span class="pill" id="cabinetSitePill">Reaction: Arlington Heights</span>
+          <h2>George's Kitchen Cabinet</h2>
+          <span class="pill" id="cabinetSitePill">Advising on: Arlington Heights</span>
         </div>
         <div class="cabinet-grid" id="advisorList"></div>
       </div>
@@ -820,73 +990,11 @@
 
     <!-- ORDERED MODULES -->
     <div class="modules-grid">
-      <!-- 1. TAXPAYER TAB -->
+      <!-- 1. TRANSPORTATION SCORE -->
       <div class="card">
         <div>
           <div class="card-header">
-            <h2>1. Taxpayer Tab</h2>
-            <span class="pill" id="residencyPill">Your City: Chicago</span>
-          </div>
-
-          <div class="toggle-row">
-            <div class="toggle-info">
-              <strong>Stadium Construction (~$2.2B)</strong>
-              <span id="constDesc">Local municipal authority bond exposure</span>
-            </div>
-            <button class="switch-btn locked" id="btnConst">Local City Only</button>
-          </div>
-
-          <div class="toggle-row">
-            <div class="toggle-info">
-              <strong>New Roads, Ramps &amp; Rail</strong>
-              <span id="infraDesc">Route 53 ramps &amp; station work (~$855M)</span>
-            </div>
-            <button class="switch-btn taxpayer" id="btnInfra" onclick="toggleCost('infra')">Taxpayers Pay</button>
-          </div>
-
-          <div class="toggle-row">
-            <div class="toggle-info">
-              <strong>HB 881 Sales Tax Capture</strong>
-              <span>Diverts surrounding retail sales taxes</span>
-            </div>
-            <button class="switch-btn taxpayer" id="btnStar" onclick="toggleCost('star')">Diverted</button>
-          </div>
-
-          <div class="toggle-row">
-            <div class="toggle-info">
-              <strong>Old Soldier Field Debt ($600M+)</strong>
-              <span>Remaining 2003 renovation bonds</span>
-            </div>
-            <button class="switch-btn taxpayer" id="btnSoldier" onclick="toggleCost('soldier')">City Eats It</button>
-          </div>
-        </div>
-
-        <div>
-          <div class="bill-total-box">
-            <div>
-              <div style="font-size:11px; text-transform:uppercase; opacity:0.85;">Total Public Hit</div>
-              <div style="font-size:11px; color:#cbd5e1;" id="localShareNote">State + local taxpayer exposure</div>
-            </div>
-            <div class="amount" id="totalPublicHit">$1.91B</div>
-          </div>
-
-          <div class="lifetime-box">
-            <div>
-              <span id="lifetimeLabel">Your Est. Lifetime Tax Impact (Age 30–44)</span>
-              <div style="font-size:10px; font-weight:600; color:#475569;" id="lifetimeSub">State + local bond &amp; sales-tax share over 40 yrs</div>
-            </div>
-            <div class="lt-val" id="lifetimeAmount">$1,480</div>
-          </div>
-
-          <div class="alert-banner" id="dealAlert"></div>
-        </div>
-      </div>
-
-      <!-- 2. TRANSPORTATION SCORE -->
-      <div class="card">
-        <div>
-          <div class="card-header">
-            <h2>2. Transportation Score</h2>
+            <h2>1. Transportation Score</h2>
             <span class="pill" id="transBadge">Grade: C-</span>
           </div>
           <div class="trans-hero">
@@ -901,11 +1009,11 @@
         <div class="alert-banner" id="transNote"></div>
       </div>
 
-      <!-- 3. POPULATION -->
+      <!-- 2. POPULATION -->
       <div class="card">
         <div>
           <div class="card-header">
-            <h2>3. Population &amp; Fan Reach</h2>
+            <h2>2. Population &amp; Fan Reach</h2>
             <span class="pill" id="popBadge">1.55M Within 15 Mi</span>
           </div>
           <div class="radius-tabs">
@@ -931,11 +1039,11 @@
         <div class="alert-banner" id="popNote"></div>
       </div>
 
-      <!-- 4. UTILIZATION -->
+      <!-- 3. UTILIZATION -->
       <div class="card">
         <div>
           <div class="card-header">
-            <h2>4. Stadium Utilization</h2>
+            <h2>3. Stadium Utilization</h2>
             <span class="pill" id="utilRoofBadge">Domed: Year-Round</span>
           </div>
           <div class="util-top">
@@ -950,11 +1058,11 @@
         <div class="alert-banner" id="utilNote"></div>
       </div>
 
-      <!-- 5. SURROUNDING DEVELOPMENT OPPORTUNITY -->
+      <!-- 4. SURROUNDING DEVELOPMENT OPPORTUNITY -->
       <div class="card">
         <div>
           <div class="card-header">
-            <h2>5. Surrounding Development Opportunity</h2>
+            <h2>4. Surrounding Development Opportunity</h2>
             <span class="pill" id="devBadge">Score: 9.6/10</span>
           </div>
           <div class="trans-hero">
@@ -969,11 +1077,11 @@
         <div class="alert-banner" id="devNote"></div>
       </div>
 
-      <!-- 6. VIEW FROM YOUR SEAT -->
+      <!-- 5. VIEW FROM YOUR SEAT -->
       <div class="card">
         <div>
           <div class="card-header">
-            <h2>6. View From Your Seat</h2>
+            <h2>5. View From the Owner's Box</h2>
             <span class="pill" id="viewLabel">Retention Ponds &amp; Strip Malls</span>
           </div>
           <div class="concourse-frame">
@@ -986,16 +1094,16 @@
         </div>
       </div>
 
-      <!-- 7. FIGHT SONG CHECK -->
-      <div class="card" style="grid-column: 1 / -1;">
+      <!-- 6. FIGHT SONG CHECK -->
+      <div class="card">
         <div>
           <div class="card-header">
-            <h2>7. Fight Song Check</h2>
+            <h2>6. Fight Song Check</h2>
             <span class="pill" id="songPill">7.5 / 10</span>
           </div>
           <div class="song-box">
             <div class="song-score-row">
-              <strong style="font-size:12px;">“Bear Down, Chicago Bears” Lyric Accuracy Score</strong>
+              <strong style="font-size:12px;">“Bear Down, Chicago Bears” Lyric Score</strong>
               <span class="song-big-num" id="songScoreText">7.5 / 10</span>
             </div>
             <div class="meter-track">
@@ -1004,31 +1112,32 @@
             <div class="lyric-line" id="lyricDisplay"></div>
           </div>
         </div>
+        <div class="alert-banner" id="songFootnote"></div>
       </div>
     </div>
 
-    <!-- LIVE FAN TALLY BOARD -->
+    <!-- INSIDE GEORGE'S BRAIN TALLY BOARD -->
     <div class="tally-section">
       <div class="tally-card">
         <div class="tally-header">
-          <h2>Live Chicagoland Tally Board</h2>
-          <span class="pill" id="totalVotesBadge">1,248 Fan Calls Logged</span>
+          <h2>🧠 Inside George's Brain (What All the Georges Are Thinking)</h2>
+          <span class="pill" id="totalVotesBadge">1,248 Owner Calls Logged</span>
         </div>
 
         <div class="vote-action-bar">
           <div style="font-size:12px; font-weight:700;">
-            Current Selection: <strong id="currentVoteSummary" style="color:var(--orange-dark);">Arlington Heights • Domed Stadium</strong>
+            George's Current Call: <strong id="currentVoteSummary" style="color:var(--orange-dark);">Arlington Heights • Domed Stadium</strong>
           </div>
-          <button class="vote-btn" id="lockVoteBtn" onclick="submitFanVote()">Lock In My Call &amp; Add to Tally</button>
+          <button class="vote-btn" id="lockVoteBtn" onclick="submitFanVote()">Lock In George's Call &amp; Add to Brain</button>
         </div>
 
         <div class="tally-grid">
           <div class="tally-col">
-            <h3>By Stadium Location (%)</h3>
+            <h3>Where George Wants to Build (%)</h3>
             <div id="siteTallyBars"></div>
           </div>
           <div class="tally-col">
-            <h3>Top Site + Style Combinations (%)</h3>
+            <h3>Top Site + Style Combos in George's Head (%)</h3>
             <div id="comboTallyBars"></div>
           </div>
         </div>
@@ -1037,17 +1146,17 @@
 
     <!-- GROUP CHAT RECEIPT -->
     <div class="receipt-section">
-      <strong style="font-size:13px; text-transform:uppercase; display:block; margin-bottom:8px;">Your Group Chat Receipt (Ready to Paste):</strong>
+      <strong style="font-size:13px; text-transform:uppercase; display:block; margin-bottom:8px;">George's Official Press Release (Ready for Group Chat):</strong>
       <div class="receipt-box" id="receiptText"></div>
       <div class="share-actions">
-        <button class="btn-primary" onclick="copyGroupChatReceipt()">📲 Copy Receipt for iMessage / WhatsApp / X</button>
+        <button class="btn-primary" onclick="copyGroupChatReceipt()">📲 Copy George's Call for iMessage / WhatsApp / X</button>
         <button class="btn-secondary" onclick="resetSim()">Reset</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast">Copied to clipboard! Paste it into your group chat.</div>
+<div class="toast" id="toast">Copied George's stadium call to clipboard!</div>
 
 <script>
   const GOOGLE_SCRIPT_URL = "";
@@ -1084,7 +1193,6 @@
     arlington: {
       name: "Arlington Heights (Arlington Park)",
       shortName: "Arlington Heights",
-      muni: "arlington",
       coords: [125, 78],
       charHeadline: "<span>Arlington Heights:</span> Requires ~$855M–$1B+ in new roads, Route 53 ramps &amp; water/sewer.",
       charPills: [
@@ -1099,6 +1207,7 @@
       songPct: 75,
       songColor: "#e85d1a",
       lyricHtml: "“Bear down, <span class='lyric-strike'>Chicago</span> Arlington Heights Bears... Pride and joy of Illinois!”",
+      songFootnote: "Still in Illinois, though singing 'Chicago Bears' 27 miles northwest of city limits stretches the geography.",
       transGrade: "Grade: C-",
       transScore: "5.2/10",
       transHeadline: "1 Metra Line + Route 53 Ramps",
@@ -1125,13 +1234,17 @@
         { label: "Tailgating", val: "Massive Surface Parking" },
         { label: "Timeline Friction", val: "School Tax & Zoning Fights" }
       ],
-      devNote: "Unmatched real estate upside for ownership—if taxpayers cover ~$855M+ in surrounding roads, sewers, and STAR tax diversions.",
-      localConstShare: 260,
+      devNote: "Unmatched real estate upside for the family—if taxpayers cover ~$855M+ in surrounding roads, sewers, and STAR tax diversions.",
       infraCost: 855,
-      infraDesc: "Route 53 ramps, Metra & water/sewer (~$855M+)",
+      infraDesc: "Route 53 ramps, Metra expansion & water/sewer",
+      infraTag: "~$855M State/Local Infrastructure Ask",
       starCost: 450,
+      starTag: "~$450M Sales Taxes Diverted (40 Yrs)",
+      exemptCost: 260,
+      exemptDesc: "Arlington Heights Stadium Authority owns stadium",
+      exemptTag: "~$260M Local Property Tax Shift",
       soldierCost: 600,
-      dealAlert: "⚠️ HB 881 stripped direct stadium cash, so Arlington Heights must seek state road funds & 40-year sales tax bonds for ~$855M in site infrastructure.",
+      dealAlert: "⚠️ George, HB 881 stripped direct state stadium construction money—so you're asking Illinois taxpayers for ~$855M+ in roads/rail plus ~$450M in diverted sales taxes.",
       advisors: [
         { face: "dot", role: "Former U.S. Transportation Secretary", text: "Dropping 65,000 fans onto Route 53 and one Metra line means asking taxpayers for ~$855M+ in new ramps, rails, and sewers." },
         { face: "campaign", role: "Campaign Chairman", text: "Suburban residents are already demanding a local referendum on bond risk—a ballot fight could stall shovels past 2028." },
@@ -1140,12 +1253,12 @@
       ],
       sentiment: {
         domed: {
-          owner: [94, "Maximizes 326-acre mixed-use real estate development and year-round concert/Final Four cash flow.", "Dev: 9.6/10", "Year-Round: 9.5/10"],
+          owner: [94, "Your family loves controlling 326 acres of mixed-use real estate plus year-round concert and Final Four revenue.", "Dev: 9.6/10", "Year-Round: 9.5/10"],
           fans: [64, "NW suburban fans love it, but city & South Side fans face $85 parking and 90-minute traffic jams."],
           nfl: [84, "Loves the 326-acre entertainment campus, though hotel capacity is 27 miles from downtown."]
         },
         open: {
-          owner: [56, "Gets the 326-acre real estate play, but loses year-round winter events needed to pay down stadium bonds.", "Dev: 9.6/10", "Year-Round: 3.8/10"],
+          owner: [56, "Your family gets the 326-acre real estate play, but loses year-round winter events needed to pay down stadium bonds.", "Dev: 9.6/10", "Year-Round: 3.8/10"],
           fans: [52, "Worst of both worlds: long suburban drive plus freezing January winds in an open bowl."],
           nfl: [48, "No Super Bowl or Final Four without a roof, and 27 miles outside downtown Chicago."]
         }
@@ -1165,7 +1278,6 @@
     bridgeport: {
       name: "35th & Shields (Bridgeport)",
       shortName: "35th & Shields",
-      muni: "chicago",
       coords: [418, 228],
       charHeadline: "<span>35th &amp; Shields:</span> Needs only ~$120M in platform/street upgrades—wired into 3 rail lines &amp; 2 expressways.",
       charPills: [
@@ -1180,6 +1292,7 @@
       songPct: 100,
       songColor: "#2ecc71",
       lyricHtml: "“Bear down, <strong>Chicago</strong> Bears... Pride and joy of <strong>Illinois</strong>!”",
+      songFootnote: "100% accurate. In Chicago, in Illinois, wired into transit taxpayers already paid for.",
       transGrade: "Grade: A",
       transScore: "9.4/10",
       transHeadline: "3 Rail Lines + 2 Expressways",
@@ -1207,12 +1320,16 @@
         { label: "Local Contracting", val: "HB 881 20% M/W/VBE Rule" }
       ],
       devNote: "Converts existing sea-of-asphalt lots into year-round housing and retail while tapping downtown's existing 45,000 hotel rooms.",
-      localConstShare: 220,
       infraCost: 120,
-      infraDesc: "Station platform & street upgrades (~$120M)",
+      infraDesc: "Station platform & street upgrades on existing lines",
+      infraTag: "~$120M Upgrade Ask (Saves ~$735M+)",
       starCost: 180,
+      starTag: "~$180M Sales Tax Capture",
+      exemptCost: 220,
+      exemptDesc: "Chicago Stadium Authority owns stadium",
+      exemptTag: "~$220M Local Tax Exemption",
       soldierCost: 600,
-      dealAlert: "💡 35th & Shields avoids ~$855M+ in brand-new suburban highway and rail construction.",
+      dealAlert: "💡 Smart fiscal play, George: 35th & Shields saves taxpayers ~$735M+ in new road and rail construction because the trains and expressways are already built.",
       advisors: [
         { face: "dot", role: "Former U.S. Transportation Secretary", text: "You save taxpayers ~$735M+ in road and rail buildout by plugging directly into the Red Line, Green Line, Metra, and Dan Ryan." },
         { face: "campaign", role: "Campaign Chairman", text: "No suburban referendum hurdle—and downstate lawmakers will actually back a deal that doesn't raid state road funds." },
@@ -1221,7 +1338,7 @@
       ],
       sentiment: {
         domed: {
-          owner: [84, "Pairs 75+ acres of lot redevelopment and 45,000 nearby Loop hotel rooms with a year-round dome.", "Dev: 8.2/10", "Year-Round: 9.5/10"],
+          owner: [84, "Your family pairs 75+ acres of lot redevelopment and 45,000 nearby Loop hotel rooms with a year-round dome.", "Dev: 8.2/10", "Year-Round: 9.5/10"],
           fans: [94, "Stays inside Chicago with $5 L/Metra rides, tailgate lots, and warm winter seats."],
           nfl: [96, "Domed venue in the #3 media market immediately unlocks a Chicago Super Bowl rotation."]
         },
@@ -1257,7 +1374,6 @@
     lakefront: {
       name: "Museum Campus (Lakefront)",
       shortName: "Museum Campus",
-      muni: "chicago",
       coords: [465, 165],
       charHeadline: "<span>Museum Campus:</span> Requires ~$1.1B+ in Lake Shore Drive rebuilds &amp; faces parkland lawsuits.",
       charPills: [
@@ -1272,6 +1388,7 @@
       songPct: 100,
       songColor: "#2ecc71",
       lyricHtml: "“Bear down, <strong>Chicago</strong> Bears... Pride and joy of <strong>Illinois</strong>!”",
+      songFootnote: "100% accurate—if it ever clears the parkland lawsuits and $1.1B+ road rebuild.",
       transGrade: "Grade: B-",
       transScore: "7.1/10",
       transHeadline: "Roosevelt L + Lake Shore Drive",
@@ -1298,13 +1415,17 @@
         { label: "Litigation Risk", val: "High (Friends of the Parks)" },
         { label: "McCormick Link", val: "Walkable Convention Ties" }
       ],
-      devNote: "Ownership cannot build private hotels, apartments, or sportsbooks on public parkland—limiting revenue to inside the bowl.",
-      localConstShare: 220,
+      devNote: "The family cannot build private hotels, apartments, or sportsbooks on public parkland—limiting revenue to inside the bowl.",
       infraCost: 1100,
-      infraDesc: "Lake Shore Drive rebuild & transit decks (~$1.1B+)",
+      infraDesc: "Lake Shore Drive rebuild & transit decks",
+      infraTag: "~$1.1B+ Public Infrastructure Ask",
       starCost: 350,
+      starTag: "~$350M Sales Tax Capture",
+      exemptCost: 220,
+      exemptDesc: "Public Parkland Lease / Tax Exemption",
+      exemptTag: "~$220M Local Tax Shift",
       soldierCost: 600,
-      dealAlert: "⚠️ Requires ~$1.1B+ in Lake Shore Drive reconfiguration and faces years of Friends of the Parks litigation.",
+      dealAlert: "⚠️ George, lawmakers already rejected a lakefront subsidy—asking taxpayers for ~$1.1B+ in Lake Shore Drive rebuilds on top of $600M in old Soldier Field debt is DOA.",
       advisors: [
         { face: "dot", role: "Former U.S. Transportation Secretary", text: "Rebuilding DuSable Lake Shore Drive and adding lakefront transit decks easily clears $1.1 billion in public infrastructure." },
         { face: "campaign", role: "Campaign Chairman", text: "Friends of the Parks will tie this up in court for years—Indiana will poach the team before a shovel hits dirt." },
@@ -1313,7 +1434,7 @@
       ],
       sentiment: {
         domed: {
-          owner: [68, "Gets year-round dome events, but hates zero private real estate control on parkland and lawsuit delays.", "Dev: 4.5/10", "Year-Round: 9.5/10"],
+          owner: [68, "Gets year-round dome events, but your family hates zero private real estate control on parkland and lawsuit delays.", "Dev: 4.5/10", "Year-Round: 9.5/10"],
           fans: [86, "Classic lakefront location with a roof, though tailgating and parking remain tight."],
           nfl: [98, "The ultimate postcard Super Bowl & Draft backdrop if Chicago can ever get it built."]
         },
@@ -1339,9 +1460,8 @@
     hammond: {
       name: "Hammond, Indiana",
       shortName: "Hammond, IN",
-      muni: "indiana",
       coords: [618, 315],
-      charHeadline: "<span>Hammond, IN:</span> $0 Illinois road tab, but loses 100% of IL tax revenue across the border.",
+      charHeadline: "<span>Hammond, IN:</span> $0 Illinois road tab, but Indiana taxpayers pay ~$1B+ while IL loses all tax revenue.",
       charPills: [
         { text: "IL Road Tab: $0 (IN Pays ~$1B+)", orange: true },
         { text: "Zero CTA L Access", orange: false },
@@ -1354,6 +1474,7 @@
       songPct: 4,
       songColor: "#d93829",
       lyricHtml: "“Bear down, <span class='lyric-strike'>Chicago</span> Hammond Bears... Pride and joy of <span class='lyric-strike'>Illinois</span> Indiana!”",
+      songFootnote: "Total lyric failure. Not in Chicago. Not in Illinois. You have to rewrite the entire fight song.",
       transGrade: "Grade: D",
       transScore: "4.1/10",
       transHeadline: "Indiana Toll Road + South Shore",
@@ -1381,17 +1502,21 @@
         { label: "Hotel Density", val: "Limited Local Rooms" }
       ],
       devNote: "Indiana is offering aggressive public subsidies, but corporate suite buyers and sponsors sit 25+ miles away in downtown Chicago.",
-      localConstShare: 0,
-      infraCost: 0,
-      infraDesc: "Indiana taxpayers pay ~$1B+ (IL pays $0)",
-      starCost: 0,
+      infraCost: 1000,
+      infraDesc: "Northwest Indiana Stadium Authority roads & rail",
+      infraTag: "~$1.0B+ Paid by Indiana Taxpayers",
+      starCost: 300,
+      starTag: "~$300M Indiana Tax Capture",
+      exemptCost: 200,
+      exemptDesc: "Indiana Public Authority Tax Exemption",
+      exemptTag: "~$200M Indiana Tax Break",
       soldierCost: 600,
-      dealAlert: "🚨 Illinois pays $0 for Indiana roads—but loses 100% of player income, sales, and amusement taxes while Chicago still owes $600M+ on Soldier Field.",
+      dealAlert: "🚨 George, Indiana taxpayers foot ~$1.5B+ in subsidies to lure you across the border—while Chicago taxpayers are left holding ~$600M+ in unpaid Soldier Field debt.",
       advisors: [
         { face: "dot", role: "Former U.S. Transportation Secretary", text: "Funneling 65,000 fans across the Skyway and I-90 tollbooths with no CTA rapid transit is a Sunday choke point." },
-        { face: "campaign", role: "Campaign Chairman", text: "Any Illinois governor who lets the Bears walk to Indiana while Chicago still owes $600M on Soldier Field faces a political firestorm." },
+        { face: "campaign", role: "Campaign Chairman", text: "Leaving Illinois while Chicago still owes $600M on Soldier Field will make your family public enemy number one in Springfield." },
         { face: "tailgater", role: "Veteran Tailgater", text: "Paying Indiana tolls to grill next to an oil refinery? Pass." },
-        { face: "neighbor", role: "Northwest Indiana Booster", text: "Indianapolis is dangling $1B in state subsidies—the ultimate leverage card against Springfield." }
+        { face: "neighbor", role: "Northwest Indiana Booster", text: "Indianapolis is dangling $1B+ in state subsidies—the ultimate leverage card against Springfield." }
       ],
       sentiment: {
         domed: {
@@ -1440,14 +1565,12 @@
 
   let currentSite = "arlington";
   let currentRoof = "domed";
-  let homeCity = "chicago";
-  let userAge = 38;
   let currentRadius = "r5";
-  let costs = { infra: true, star: true, soldier: true };
+  let costs = { infra: true, star: true, exempt: true, soldier: true };
   let hasVotedThisSession = false;
 
   try {
-    const saved = localStorage.getItem("bdw_tally_v3");
+    const saved = localStorage.getItem("bdw_george_v1");
     if (saved) tallyState = JSON.parse(saved);
   } catch (e) {}
 
@@ -1464,7 +1587,6 @@
       shareBtn.classList.add("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      updateTaxpayerProfile();
       step1.classList.add("hidden");
       step2.classList.remove("hidden");
       backBtn.classList.remove("hidden");
@@ -1500,13 +1622,13 @@
       hasVotedThisSession = true;
 
       try {
-        localStorage.setItem("bdw_tally_v3", JSON.stringify(tallyState));
+        localStorage.setItem("bdw_george_v1", JSON.stringify(tallyState));
       } catch (e) {}
 
       if (GOOGLE_SCRIPT_URL) {
         fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
-          body: JSON.stringify({ site: currentSite, roof: currentRoof, homeCity, userAge })
+          body: JSON.stringify({ site: currentSite, roof: currentRoof })
         }).then(r => r.json()).then(data => {
           if (data && data.total) {
             tallyState = data;
@@ -1517,16 +1639,16 @@
       }
     }
 
-    btn.textContent = "Call Logged on Tally Board!";
+    btn.textContent = "Logged Inside George's Brain!";
     btn.classList.add("voted");
     renderTallyBoard();
     renderReceipt();
-    showToast("Your call was added to the live Chicagoland tally!");
+    showToast("George's call was added to the collective brain!");
   }
 
   function renderTallyBoard() {
     const total = Math.max(tallyState.total, 1);
-    document.getElementById("totalVotesBadge").textContent = `${total.toLocaleString()} Fan Calls Logged`;
+    document.getElementById("totalVotesBadge").textContent = `${total.toLocaleString()} Owner Calls Logged`;
 
     const siteOrder = ["arlington", "bridgeport", "lakefront", "hammond"];
     document.getElementById("siteTallyBars").innerHTML = siteOrder.map(key => {
@@ -1587,6 +1709,8 @@
     resetVoteButton();
     document.getElementById("btnDomed").classList.toggle("active", roofType === "domed");
     document.getElementById("btnOpen").classList.toggle("active", roofType === "open");
+    document.getElementById("quickDomed").classList.toggle("active", roofType === "domed");
+    document.getElementById("quickOpen").classList.toggle("active", roofType === "open");
     if (shouldRender) {
       playPlopSound();
       triggerStadiumPlop();
@@ -1596,28 +1720,8 @@
 
   function resetVoteButton() {
     const btn = document.getElementById("lockVoteBtn");
-    btn.textContent = "Lock In My Call & Add to Tally";
+    btn.textContent = "Lock In George's Call & Add to Brain";
     btn.classList.remove("voted");
-  }
-
-  function updateTaxpayerProfile() {
-    homeCity = document.getElementById("homeCity").value;
-    userAge = parseInt(document.getElementById("userAge").value, 10);
-
-    const cityLabels = {
-      chicago: "Chicago Taxpayer",
-      arlington: "Arlington Heights Taxpayer",
-      other_il: "Illinois Taxpayer",
-      indiana: "Out-of-State Resident"
-    };
-    const ageShort = { 25: "Age 18–29", 38: "Age 30–44", 52: "Age 45–59", 68: "Age 60+" };
-    const roofShort = currentRoof === "domed" ? "Domed Stadium" : "Open-Air";
-
-    document.getElementById("profileSummaryText").textContent =
-      `${cityLabels[homeCity]} • ${ageShort[userAge]} • ${roofShort}`;
-
-    renderCosts();
-    renderReceipt();
   }
 
   function triggerStadiumPlop() {
@@ -1642,15 +1746,13 @@
   }
 
   function resetSim() {
-    costs = { infra: true, star: true, soldier: true };
+    costs = { infra: true, star: true, exempt: true, soldier: true };
     currentRadius = "r5";
     currentRoof = "domed";
-    homeCity = "chicago";
-    userAge = 38;
-    document.getElementById("homeCity").value = "chicago";
-    document.getElementById("userAge").value = "38";
     document.getElementById("btnDomed").classList.add("active");
     document.getElementById("btnOpen").classList.remove("active");
+    document.getElementById("quickDomed").classList.add("active");
+    document.getElementById("quickOpen").classList.remove("active");
     selectSite("arlington");
     selectRadius("r5");
     goToStep(1);
@@ -1730,98 +1832,50 @@
 
   function renderCosts() {
     const s = SITES[currentSite];
-    const cityNames = {
-      chicago: "Chicago",
-      arlington: "Arlington Heights",
-      other_il: "Other IL Town",
-      indiana: "Indiana / Out of State"
-    };
-    const ageLabels = {
-      25: "Age 18–29 (55 yrs)",
-      38: "Age 30–44 (40 yrs)",
-      52: "Age 45–59 (25 yrs)",
-      68: "Age 60+ (15 yrs)"
-    };
-    const yearsRemaining = { 25: 55, 38: 40, 52: 25, 68: 15 }[userAge] || 40;
-
-    document.getElementById("residencyPill").textContent = "Your City: " + cityNames[homeCity];
     document.getElementById("infraDesc").textContent = s.infraDesc;
-
-    const btnConst = document.getElementById("btnConst");
-    let localConstHit = 0;
-    if (currentSite === "hammond") {
-      btnConst.textContent = "Indiana Pays";
-      btnConst.className = "switch-btn private";
-      document.getElementById("constDesc").textContent = "Funded by Northwest Indiana Stadium Authority";
-    } else if (homeCity === s.muni) {
-      localConstHit = s.localConstShare;
-      btnConst.textContent = `You Pay (~$${localConstHit}M)`;
-      btnConst.className = "switch-btn taxpayer";
-      document.getElementById("constDesc").textContent = "Your local city tax & property-tax exemption share";
-    } else {
-      btnConst.textContent = "$0 Local Hit";
-      btnConst.className = "switch-btn private";
-      document.getElementById("constDesc").textContent = `Paid by ${s.muni === "chicago" ? "Chicago" : "Arlington Heights"} local taxpayers, not your town`;
-    }
+    document.getElementById("infraCostTag").textContent = s.infraTag;
+    document.getElementById("starCostTag").textContent = s.starTag;
+    document.getElementById("constDesc").textContent = s.exemptDesc;
+    document.getElementById("constCostTag").textContent = s.exemptTag;
 
     const btnInfra = document.getElementById("btnInfra");
     const btnStar = document.getElementById("btnStar");
+    const btnExempt = document.getElementById("btnExempt");
     const btnSoldier = document.getElementById("btnSoldier");
 
     if (currentSite === "hammond") {
-      btnInfra.textContent = "Indiana Pays";
-      btnInfra.className = "switch-btn private";
-      btnStar.textContent = "N/A (Indiana)";
-      btnStar.className = "switch-btn private";
+      btnInfra.textContent = costs.infra ? "Indiana Pays" : "Bears Pay";
+      btnStar.textContent = costs.star ? "IN Diverted" : "Capped";
+      btnExempt.textContent = costs.exempt ? "IN Tax-Exempt" : "Bears Pay Tax";
+      document.getElementById("taxCounterLabel").textContent = "Combined IN + IL Public Hit";
     } else {
       btnInfra.textContent = costs.infra ? "Taxpayers Pay" : "Bears Pay";
-      btnInfra.className = "switch-btn " + (costs.infra ? "taxpayer" : "private");
-
       btnStar.textContent = costs.star ? "Diverted" : "Capped";
-      btnStar.className = "switch-btn " + (costs.star ? "taxpayer" : "private");
+      btnExempt.textContent = costs.exempt ? "Tax-Exempt" : "Bears Pay Tax";
+      document.getElementById("taxCounterLabel").textContent = "Total Illinois Taxpayer Bill";
     }
 
-    btnSoldier.textContent = costs.soldier ? "City Eats It" : "Bears Pay Off";
+    btnInfra.className = "switch-btn " + (costs.infra ? "taxpayer" : "private");
+    btnStar.className = "switch-btn " + (costs.star ? "taxpayer" : "private");
+    btnExempt.className = "switch-btn " + (costs.exempt ? "taxpayer" : "private");
+
+    btnSoldier.textContent = costs.soldier ? "Taxpayers Eat It" : "Bears Pay Off";
     btnSoldier.className = "switch-btn " + (costs.soldier ? "taxpayer" : "private");
 
-    let total = localConstHit;
-    if (currentSite !== "hammond") {
-      if (costs.infra) total += s.infraCost;
-      if (costs.star) total += s.starCost;
-    }
+    let total = 0;
+    if (costs.infra) total += s.infraCost;
+    if (costs.star) total += s.starCost;
+    if (costs.exempt) total += s.exemptCost;
     if (costs.soldier) total += s.soldierCost;
 
     const formatted = total >= 1000 ? "$" + (total / 1000).toFixed(2) + "B" : "$" + total + "M";
     document.getElementById("totalPublicHit").textContent = formatted;
-    document.getElementById("localShareNote").textContent = homeCity === s.muni
-      ? `Includes your ${cityNames[homeCity]} local construction share`
-      : "Excludes local host-city construction taxes";
-
-    let annualHouseholdHit = 0;
-    if (homeCity === "indiana") {
-      annualHouseholdHit = currentSite === "hammond" ? 42 : 0;
-    } else {
-      if (currentSite !== "hammond" && costs.infra) annualHouseholdHit += (s.infraCost * 0.015);
-      if (currentSite !== "hammond" && costs.star) annualHouseholdHit += (s.starCost * 0.012);
-      if (homeCity === "chicago" && costs.soldier) annualHouseholdHit += 18;
-      if (homeCity === s.muni) annualHouseholdHit += (s.localConstShare * 0.045);
-    }
-
-    const bondHorizon = Math.min(yearsRemaining, 40);
-    const lifetimeDollars = Math.round(annualHouseholdHit * bondHorizon);
-
-    document.getElementById("lifetimeLabel").textContent = `Est. Lifetime Tax Impact (${ageLabels[userAge]})`;
-    document.getElementById("lifetimeSub").textContent = homeCity === "indiana" && currentSite !== "hammond"
-      ? "Out-of-state resident — $0 Illinois tax exposure"
-      : `Est. household share over ${bondHorizon}-year bond horizon`;
-    document.getElementById("lifetimeAmount").textContent = "$" + lifetimeDollars.toLocaleString();
     document.getElementById("dealAlert").textContent = s.dealAlert;
   }
 
   function renderReceipt() {
     const s = SITES[currentSite];
     const hit = document.getElementById("totalPublicHit").textContent;
-    const lifetime = document.getElementById("lifetimeAmount").textContent;
     const roofLabel = currentRoof === "domed" ? "Domed Stadium" : "Open-Air Stadium";
     const weighted = document.getElementById("overallWeightedScore").textContent;
     const ownerScore = document.getElementById("sentOwnerScore").textContent;
@@ -1831,27 +1885,25 @@
     const sitePct = Math.round(((tallyState.sites[currentSite] || 0) / total) * 100);
 
     document.getElementById("receiptText").textContent =
-`🐻 BearDownWhere.com — MY STADIUM CALL
-📍 Site: ${s.name} (${roofLabel}) — ${sitePct}% of fans agree
-🏆 Overall Weighted Score: ${weighted}
-💸 Public Hit: ${hit} | Est. Lifetime Tax Impact: ${lifetime}
-🏗️ Surrounding Dev Score: ${s.devScore} | Transit: ${s.transScore}
+`🐻 BearDownWhere.com — GEORGE MCCASKEY'S CALL
+📍 Site: ${s.name} (${roofLabel}) — ${sitePct}% of Georges agree
+🏆 Overall Approval: ${weighted}
+💸 Public Taxpayer Bill: ${hit}
+🏗️ Dev Score: ${s.devScore} | Transit: ${s.transScore}
 🎺 Fight Song Lyric Score: ${s.songScore}
-📊 Sentiment — McCaskeys: ${ownerScore} | Fans: ${fanScore} | NFL: ${nflScore}
-👉 Make your call at BearDownWhere.com`;
+📊 Approval — Family: ${ownerScore} | Fans: ${fanScore} | NFL: ${nflScore}
+👉 Play as George & make your call at BearDownWhere.com`;
   }
 
   function renderAll() {
     const s = SITES[currentSite];
     const roofName = currentRoof === "domed" ? "Domed Stadium" : "Open-Air";
 
-    // Site characteristics banner
     document.getElementById("siteCharHeadline").innerHTML = s.charHeadline;
     document.getElementById("siteCharPills").innerHTML = s.charPills.map(p =>
       `<span class="char-chip ${p.orange ? 'orange' : ''}">${p.text}</span>`
     ).join("");
 
-    // Map stadium icon
     const dropGroup = document.getElementById("stadiumDropGroup");
     dropGroup.setAttribute("transform", `translate(${s.coords[0]}, ${s.coords[1]})`);
 
@@ -1880,9 +1932,8 @@
 
     document.getElementById("mapStatusPill").textContent = `${s.shortName} • ${roofName}`;
     document.getElementById("currentVoteSummary").textContent = `${s.shortName} • ${roofName}`;
-    document.getElementById("cabinetSitePill").textContent = `Reaction: ${s.shortName}`;
+    document.getElementById("cabinetSitePill").textContent = `Advising on: ${s.shortName}`;
 
-    // Kitchen Cabinet
     document.getElementById("advisorList").innerHTML = s.advisors.map(a => `
       <div class="advisor-box">
         <div class="advisor-face">${FACES[a.face] || FACES.dot}</div>
@@ -1893,7 +1944,6 @@
       </div>
     `).join("");
 
-    // Transportation
     document.getElementById("transBadge").textContent = s.transGrade;
     document.getElementById("transScoreNum").textContent = s.transScore;
     document.getElementById("transHeadline").textContent = s.transHeadline;
@@ -1906,7 +1956,6 @@
     `).join("");
     document.getElementById("transNote").textContent = s.transNote;
 
-    // Surrounding Dev
     document.getElementById("devBadge").textContent = `Score: ${s.devScore}`;
     document.getElementById("devScoreNum").textContent = s.devScore;
     document.getElementById("devHeadline").textContent = s.devHeadline;
@@ -1919,19 +1968,18 @@
     `).join("");
     document.getElementById("devNote").textContent = s.devNote;
 
-    // Seat view
     document.getElementById("viewLabel").textContent = s.viewLabel;
     document.getElementById("viewDesc").textContent = s.viewDesc;
     document.getElementById("viewScore").textContent = "View: " + s.viewScore;
     document.getElementById("seatViewSvg").innerHTML = s.skylineSvg;
 
-    // Fight song
     document.getElementById("songPill").textContent = s.songScore;
     document.getElementById("songScoreText").textContent = s.songScore;
     const fill = document.getElementById("songMeterFill");
     fill.style.width = s.songPct + "%";
     fill.style.background = s.songColor;
     document.getElementById("lyricDisplay").innerHTML = s.lyricHtml;
+    document.getElementById("songFootnote").textContent = s.songFootnote;
 
     renderFans();
     renderUtilization();
@@ -1962,7 +2010,7 @@
 
   function showToast(msg) {
     const toast = document.getElementById("toast");
-    toast.textContent = msg || "Copied to clipboard! Paste it into your group chat.";
+    toast.textContent = msg || "Copied George's stadium call to clipboard!";
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 2500);
   }
