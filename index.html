@@ -110,7 +110,7 @@
       justify-content: center;
     }
     .step-intro-card {
-      max-width: 680px;
+      max-width: 720px;
       width: 100%;
       margin: 0 auto;
       background: #ffffff;
@@ -199,15 +199,18 @@
 
     .home-site-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .home-site-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .home-site-btn {
       background: #ffffff;
       border: 3px solid var(--navy);
       box-shadow: var(--shadow-sm);
       border-radius: 8px;
-      padding: 11px 10px;
+      padding: 10px 8px;
       text-align: center;
       cursor: pointer;
       transition: all 0.1s;
@@ -220,7 +223,7 @@
     }
     .home-site-btn strong {
       display: block;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.2;
     }
@@ -271,7 +274,7 @@
       color: var(--orange);
     }
 
-    /* ANIMATED OVERALL SCORE BAR CHART (FILLS LEFT TO RIGHT) */
+    /* ANIMATED OVERALL SCORE BAR CHART */
     .overall-bar-wrap {
       background: #0b192c;
       border: 2px solid #3b5b82;
@@ -323,7 +326,7 @@
       color: #0f233c;
     }
 
-    /* COMPACT MOBILE QUICK-SWITCHER RIGHT INSIDE VIEWPORT */
+    /* COMPACT MOBILE QUICK-SWITCHER */
     .mobile-quick-switcher {
       display: flex;
       flex-direction: column;
@@ -370,10 +373,13 @@
 
     .mini-site-pills {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 6px;
     }
-    @media (max-width: 560px) {
+    @media (max-width: 740px) {
+      .mini-site-pills { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 460px) {
       .mini-site-pills { grid-template-columns: repeat(2, 1fr); }
     }
     .mini-site-btn {
@@ -382,7 +388,7 @@
       border: 2px solid #0f233c;
       border-radius: 7px;
       padding: 7px 6px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
       cursor: pointer;
       text-align: center;
@@ -458,8 +464,8 @@
     .map-topbar-left span { font-size: 11px; color: #cbd5e1; font-weight: 600; display: block; }
 
     .map-canvas-wrap { width: 100%; background: #f8fafc; }
-    svg.vintage-map { width: 100%; height: auto; display: block; min-height: 290px; }
-    @media (max-width: 600px) { svg.vintage-map { min-height: 330px; } }
+    svg.vintage-map { width: 100%; height: auto; display: block; min-height: 310px; }
+    @media (max-width: 600px) { svg.vintage-map { min-height: 350px; } }
     .map-pin-group { cursor: pointer; }
     .map-pin-group:hover .pin-tag { fill: var(--orange); }
     .map-pin-group:hover .pin-text { fill: #ffffff; }
@@ -830,14 +836,20 @@
       <div class="setup-group">
         <span class="ctrl-label">2. Pick Your Stadium Site:</span>
         <div class="home-site-grid" id="homeSiteGrid">
-          <button class="home-site-btn" data-site="arlington" onclick="selectSite('arlington', false)">
-            <strong>Arlington Heights</strong>
-          </button>
           <button class="home-site-btn active" data-site="bridgeport" onclick="selectSite('bridgeport', false)">
             <strong>35th &amp; Shields</strong>
           </button>
+          <button class="home-site-btn" data-site="arlington" onclick="selectSite('arlington', false)">
+            <strong>Arlington Heights</strong>
+          </button>
           <button class="home-site-btn" data-site="lakefront" onclick="selectSite('lakefront', false)">
             <strong>Museum Campus</strong>
+          </button>
+          <button class="home-site-btn" data-site="reese" onclick="selectSite('reese', false)">
+            <strong>Michael Reese (Bronzeville)</strong>
+          </button>
+          <button class="home-site-btn" data-site="southworks" onclick="selectSite('southworks', false)">
+            <strong>U.S. Steel South Works</strong>
           </button>
           <button class="home-site-btn" data-site="hammond" onclick="selectSite('hammond', false)">
             <strong>Hammond, IN</strong>
@@ -883,16 +895,17 @@
             </div>
           </div>
           <div class="mini-site-pills">
-            <button class="mini-site-btn" data-site="arlington" onclick="selectSite('arlington', true)">Arlington Hts</button>
             <button class="mini-site-btn active" data-site="bridgeport" onclick="selectSite('bridgeport', true)">35th &amp; Shields</button>
+            <button class="mini-site-btn" data-site="arlington" onclick="selectSite('arlington', true)">Arlington Hts</button>
             <button class="mini-site-btn" data-site="lakefront" onclick="selectSite('lakefront', true)">Museum Campus</button>
+            <button class="mini-site-btn" data-site="reese" onclick="selectSite('reese', true)">Michael Reese</button>
+            <button class="mini-site-btn" data-site="southworks" onclick="selectSite('southworks', true)">South Works</button>
             <button class="mini-site-btn" data-site="hammond" onclick="selectSite('hammond', true)">Hammond, IN</button>
           </div>
         </div>
 
         <!-- 3-COLUMN SCORE CARDS WITH SUB-SCORES & EMBEDDED QUOTES -->
         <div class="sentiment-grid">
-          <!-- LEFT: MCCASKEY FAMILY + BROTHER MICHAEL -->
           <div class="sent-item">
             <div>
               <div class="sent-head">
@@ -908,7 +921,6 @@
             <div class="subscore-factors" id="mccaskeyFactors"></div>
           </div>
 
-          <!-- MIDDLE: SUPER FANS + BILL SWERSKI -->
           <div class="sent-item">
             <div>
               <div class="sent-head">
@@ -924,7 +936,6 @@
             <div class="subscore-factors" id="fanFactors"></div>
           </div>
 
-          <!-- RIGHT: THE NFL + ROGER GOODELL -->
           <div class="sent-item">
             <div>
               <div class="sent-head">
@@ -954,7 +965,7 @@
           <span class="map-pill" id="mapStatusPill">35th &amp; Shields • Domed</span>
         </div>
         <div class="map-canvas-wrap">
-          <svg class="vintage-map" viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg">
+          <svg class="vintage-map" viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <pattern id="lakeHatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
                 <line x1="0" y1="4" x2="16" y2="4" stroke="#648cb5" stroke-width="1.3" stroke-dasharray="6,4"/>
@@ -967,12 +978,12 @@
               </pattern>
             </defs>
 
-            <rect width="720" height="380" fill="#f8fafc"/>
-            <rect width="720" height="380" fill="url(#paperGrain)"/>
+            <rect width="720" height="410" fill="#f8fafc"/>
+            <rect width="720" height="410" fill="url(#paperGrain)"/>
 
             <!-- Lake Michigan -->
-            <path d="M430,0 C435,65 445,120 465,175 C485,225 515,262 565,274 C615,286 670,282 720,278 L720,0 Z" fill="#b8d8f8" stroke="#0f233c" stroke-width="3"/>
-            <path d="M430,0 C435,65 445,120 465,175 C485,225 515,262 565,274 C615,286 670,282 720,278 L720,0 Z" fill="url(#lakeHatch)"/>
+            <path d="M430,0 C435,65 445,120 465,175 C485,235 510,285 555,302 C605,318 670,312 720,308 L720,0 Z" fill="#b8d8f8" stroke="#0f233c" stroke-width="3"/>
+            <path d="M430,0 C435,65 445,120 465,175 C485,235 510,285 555,302 C605,318 670,312 720,308 L720,0 Z" fill="url(#lakeHatch)"/>
             <text x="585" y="105" font-family="Georgia, serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f233c" letter-spacing="2">LAKE MICHIGAN</text>
 
             <!-- Sailboat -->
@@ -983,65 +994,84 @@
 
             <!-- Chicago River -->
             <path d="M390,0 Q398,70 405,125 L455,125" fill="none" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
-            <path d="M405,125 Q375,210 330,360" fill="none" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+            <path d="M405,125 Q375,210 330,390" fill="none" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
 
             <!-- IL / IN Border -->
-            <line x1="538" y1="266" x2="538" y2="380" stroke="#e85d1a" stroke-width="3" stroke-dasharray="8,5"/>
-            <text x="528" y="362" text-anchor="end" font-family="Georgia, serif" font-size="12" font-weight="900" fill="#0f233c" letter-spacing="1">ILLINOIS</text>
-            <text x="548" y="362" text-anchor="start" font-family="Georgia, serif" font-size="12" font-weight="900" fill="#0f233c" letter-spacing="1">INDIANA</text>
+            <line x1="548" y1="298" x2="548" y2="410" stroke="#e85d1a" stroke-width="3" stroke-dasharray="8,5"/>
+            <text x="538" y="392" text-anchor="end" font-family="Georgia, serif" font-size="12" font-weight="900" fill="#0f233c" letter-spacing="1">ILLINOIS</text>
+            <text x="558" y="392" text-anchor="start" font-family="Georgia, serif" font-size="12" font-weight="900" fill="#0f233c" letter-spacing="1">INDIANA</text>
 
             <!-- Rail & Highway Lines -->
             <g fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round">
-              <path d="M125,78 Q270,105 415,132 Q425,195 430,245 Q515,288 625,315"/>
-              <path d="M160,320 Q290,265 422,225"/>
+              <path d="M125,74 Q270,102 415,130 Q425,195 430,245 Q515,315 630,342"/>
+              <path d="M150,350 Q290,280 418,228"/>
               <path d="M45,165 Q230,150 415,135"/>
             </g>
             <g fill="none" stroke="#0f233c" stroke-width="1.5" stroke-dasharray="5,5">
-              <path d="M125,78 Q270,105 415,132 Q425,195 430,245 Q515,288 625,315"/>
+              <path d="M125,74 Q270,102 415,130 Q425,195 430,245 Q515,315 630,342"/>
             </g>
 
             <!-- Compass Rose -->
-            <g transform="translate(65, 315)">
+            <g transform="translate(65, 345)">
               <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#0f233c" stroke-width="2"/>
               <polygon points="0,-20 5,-5 20,0 5,5 0,20 -5,5 -20,0 -5,-5" fill="#e85d1a" stroke="#0f233c" stroke-width="1.5"/>
               <text x="0" y="-26" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="900" fill="#0f233c">N</text>
             </g>
 
             <!-- Downtown Loop -->
-            <g transform="translate(392, 102)">
+            <g transform="translate(392, 100)">
               <rect x="0" y="10" width="9" height="22" fill="#cbd5e1" stroke="#0f233c" stroke-width="1.8"/>
               <rect x="11" y="2" width="11" height="30" fill="#94a3b8" stroke="#0f233c" stroke-width="1.8"/>
               <rect x="24" y="13" width="9" height="19" fill="#cbd5e1" stroke="#0f233c" stroke-width="1.8"/>
               <text x="16" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="900" fill="#0f233c">THE LOOP</text>
             </g>
 
-            <!-- Clickable Pins -->
-            <g class="map-pin-group" onclick="selectSite('arlington', true)" transform="translate(125, 78)">
-              <circle cx="0" cy="0" r="24" fill="transparent"/>
-              <circle cx="0" cy="0" r="9" fill="#e85d1a" stroke="#0f233c" stroke-width="2.5"/>
-              <rect class="pin-tag" x="-72" y="-44" width="144" height="28" rx="6" fill="#ffffff" stroke="#0f233c" stroke-width="2.5"/>
-              <text class="pin-text" x="0" y="-26" text-anchor="middle" font-size="12" font-weight="900" fill="#0f233c">Arlington Heights</text>
-            </g>
-
+            <!-- 1. 35th & Shields -->
             <g class="map-pin-group" onclick="selectSite('bridgeport', true)" transform="translate(418, 228)">
-              <circle cx="0" cy="0" r="24" fill="transparent"/>
-              <circle cx="0" cy="0" r="9" fill="#e85d1a" stroke="#0f233c" stroke-width="2.5"/>
-              <rect class="pin-tag" x="-142" y="-14" width="126" height="28" rx="6" fill="#ffffff" stroke="#0f233c" stroke-width="2.5"/>
-              <text class="pin-text" x="-79" y="4" text-anchor="middle" font-size="12" font-weight="900" fill="#0f233c">35th &amp; Shields</text>
+              <circle cx="0" cy="0" r="22" fill="transparent"/>
+              <circle cx="0" cy="0" r="8.5" fill="#e85d1a" stroke="#0f233c" stroke-width="2.5"/>
+              <rect class="pin-tag" x="-142" y="-13" width="124" height="26" rx="6" fill="#ffffff" stroke="#0f233c" stroke-width="2.2"/>
+              <text class="pin-text" x="-80" y="4" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f233c">35th &amp; Shields</text>
             </g>
 
-            <g class="map-pin-group" onclick="selectSite('lakefront', true)" transform="translate(465, 165)">
-              <circle cx="0" cy="0" r="24" fill="transparent"/>
-              <circle cx="0" cy="0" r="9" fill="#e85d1a" stroke="#0f233c" stroke-width="2.5"/>
-              <rect class="pin-tag" x="16" y="-14" width="134" height="28" rx="6" fill="#ffffff" stroke="#0f233c" stroke-width="2.5"/>
-              <text class="pin-text" x="83" y="4" text-anchor="middle" font-size="12" font-weight="900" fill="#0f233c">Museum Campus</text>
+            <!-- 2. Arlington Heights -->
+            <g class="map-pin-group" onclick="selectSite('arlington', true)" transform="translate(125, 74)">
+              <circle cx="0" cy="0" r="22" fill="transparent"/>
+              <circle cx="0" cy="0" r="8.5" fill="#e85d1a" stroke="#0f233c" stroke-width="2.5"/>
+              <rect class="pin-tag" x="-72" y="-42" width="144" height="26" rx="6" fill="#ffffff" stroke="#0f233c" stroke-width="2.2"/>
+              <text class="pin-text" x="0" y="-25" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f233c">Arlington Heights</text>
             </g>
 
-            <g class="map-pin-group" onclick="selectSite('hammond', true)" transform="translate(618, 315)">
-              <circle cx="0" cy="0" r="24" fill="transparent"/>
-              <circle cx="0" cy="0" r="9" fill="#e85d1a" stroke="#0f233c" stroke-width="2.5"/>
-              <rect class="pin-tag" x="-64" y="14" width="128" height="28" rx="6" fill="#ffffff" stroke="#0f233c" stroke-width="2.5"/>
-              <text class="pin-text" x="0" y="32" text-anchor="middle" font-size="12" font-weight="900" fill="#0f233c">Hammond, IN</text>
+            <!-- 3. Museum Campus -->
+            <g class="map-pin-group" onclick="selectSite('lakefront', true)" transform="translate(465, 160)">
+              <circle cx="0" cy="0" r="22" fill="transparent"/>
+              <circle cx="0" cy="0" r="8.5" fill="#e85d1a" stroke="#0f233c" stroke-width="2.5"/>
+              <rect class="pin-tag" x="16" y="-13" width="130" height="26" rx="6" fill="#ffffff" stroke="#0f233c" stroke-width="2.2"/>
+              <text class="pin-text" x="81" y="4" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f233c">Museum Campus</text>
+            </g>
+
+            <!-- 4. Michael Reese (Bronzeville) -->
+            <g class="map-pin-group" onclick="selectSite('reese', true)" transform="translate(442, 265)">
+              <circle cx="0" cy="0" r="22" fill="transparent"/>
+              <circle cx="0" cy="0" r="8.5" fill="#e85d1a" stroke="#0f233c" stroke-width="2.5"/>
+              <rect class="pin-tag" x="16" y="-13" width="136" height="26" rx="6" fill="#ffffff" stroke="#0f233c" stroke-width="2.2"/>
+              <text class="pin-text" x="84" y="4" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f233c">Michael Reese</text>
+            </g>
+
+            <!-- 5. U.S. Steel South Works -->
+            <g class="map-pin-group" onclick="selectSite('southworks', true)" transform="translate(505, 316)">
+              <circle cx="0" cy="0" r="22" fill="transparent"/>
+              <circle cx="0" cy="0" r="8.5" fill="#e85d1a" stroke="#0f233c" stroke-width="2.5"/>
+              <rect class="pin-tag" x="-165" y="-13" width="146" height="26" rx="6" fill="#ffffff" stroke="#0f233c" stroke-width="2.2"/>
+              <text class="pin-text" x="-92" y="4" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f233c">South Works Lake</text>
+            </g>
+
+            <!-- 6. Hammond, IN -->
+            <g class="map-pin-group" onclick="selectSite('hammond', true)" transform="translate(628, 342)">
+              <circle cx="0" cy="0" r="22" fill="transparent"/>
+              <circle cx="0" cy="0" r="8.5" fill="#e85d1a" stroke="#0f233c" stroke-width="2.5"/>
+              <rect class="pin-tag" x="-64" y="13" width="128" height="26" rx="6" fill="#ffffff" stroke="#0f233c" stroke-width="2.2"/>
+              <text class="pin-text" x="0" y="30" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f233c">Hammond, IN</text>
             </g>
 
             <!-- Stadium Drop Icon + Superfan -->
@@ -1137,7 +1167,7 @@
       </div>
     </div>
 
-    <!-- GEORGE'S KITCHEN CABINET (ADDITIONAL VOICES) -->
+    <!-- GEORGE'S KITCHEN CABINET -->
     <div class="cabinet-section">
       <div class="cabinet-card">
         <div class="cabinet-header">
@@ -1232,7 +1262,7 @@
       <div class="tally-card">
         <div class="tally-header">
           <h2>🏟️ The Owner's Box Tally (How Other Georges Called It)</h2>
-          <span class="pill" id="totalVotesBadge">1,312 Owner Calls Logged</span>
+          <span class="pill" id="totalVotesBadge">1,540 Owner Calls Logged</span>
         </div>
 
         <div class="vote-action-bar">
@@ -1392,7 +1422,7 @@
     arlington: {
       name: "Arlington Heights",
       fullName: "Arlington Heights (Arlington Park)",
-      coords: [125, 78],
+      coords: [125, 74],
       charHeadline: "<span>Arlington Heights:</span> Requires ~$855M-$1B+ in new roads, Route 53 ramps &amp; water/sewer.",
       charPills: [
         { text: "Road/Rail Tab: ~$855M+", orange: true },
@@ -1466,7 +1496,7 @@
     lakefront: {
       name: "Museum Campus",
       fullName: "Museum Campus (Lakefront)",
-      coords: [465, 165],
+      coords: [465, 160],
       charHeadline: "<span>Museum Campus:</span> You already play there. Requires ~$1.1B+ in Lake Shore Drive rebuilds &amp; faces parkland lawsuits.",
       charPills: [
         { text: "Road/Rail Tab: ~$1.1B+", orange: true },
@@ -1538,10 +1568,155 @@
           <path d="M0,0 L420,0 L420,30 Q210,4 0,30 Z" fill="#0f233c"/>
         </svg>`
     },
+    reese: {
+      name: "Michael Reese (Bronzeville)",
+      fullName: "Michael Reese Hospital Site (Bronzeville)",
+      coords: [442, 265],
+      charHeadline: "<span>Michael Reese (Bronzeville):</span> Big Bronzeville lakefront footprint near Green Line &amp; Metra, but requires brownfield cleanup &amp; parcel assembly.",
+      charPills: [
+        { text: "Road/Site Tab: ~$420M", orange: true },
+        { text: "Bronzeville Lakefront", orange: false },
+        { text: "Cleanup + Parcel Assembly", orange: false }
+      ],
+      viewLabel: "Bronzeville + Lake Glimpse",
+      viewScore: "8.2/10",
+      viewScoreNum: 82,
+      viewDesc: "South Side lakefront edge near Bronzeville with city skyline and water glimpses.",
+      songScore: "10.0 / 10",
+      songScoreNum: 100,
+      songPct: 100,
+      songColor: "#2ecc71",
+      lyricHtml: "“Bear down, <strong>Chicago</strong> Bears... Pride and joy of <strong>Illinois</strong>!”",
+      songFootnote: "100% Chicago, 100% Illinois, right in historic Bronzeville.",
+      devScore: "8.5/10",
+      devHeadline: "Large Urban Bronzeville Redevelopment Footprint",
+      devSub: "Room for mixed-use entertainment district without parkland ban",
+      devItems: [
+        { label: "Site History", val: "Former Michael Reese Campus" },
+        { label: "Transit Access", val: "Green Line + Metra Electric" },
+        { label: "Site Prep", val: "Environmental Cleanup Needed" },
+        { label: "Community", val: "Bronzeville CBA & Jobs" }
+      ],
+      devNote: "Offers real urban development acreage on the South Side without touching Museum Campus parkland, though cleanup and parcel deals take time.",
+      infraCost: 420,
+      infraPenalty: 15,
+      infraDesc: "Brownfield remediation, Green Line & street upgrades",
+      infraTag: "~$420M Site & Transit Prep Ask",
+      starCost: 240,
+      starPenalty: 8,
+      starTag: "~$240M Sales Tax Capture",
+      exemptCost: 220,
+      exemptPenalty: 8,
+      exemptDesc: "Chicago Stadium Authority owns stadium",
+      exemptTag: "~$220M Local Tax Exemption",
+      soldierCost: 600,
+      dealAlert: "💡 Bronzeville trade-off, George: Michael Reese keeps the team in Chicago with development room, but requires ~$420M in site cleanup and transit upgrades.",
+      advisors: [
+        { face: "pat", role: "Pat Ryan Jr. (Stadium Builder)", text: "Redeveloping an old hospital campus means serious environmental remediation and utility work before vertical stadium steel goes up." },
+        { face: "jb", role: "Gov. JB Pritzker", text: "HB 881 keeps direct stadium construction off the state tab, while cleanup and transit grants must compete with statewide priorities." },
+        { face: "brandon", role: "Mayor Brandon Johnson", text: "Putting a major stadium investment in Bronzeville could spark historic South Side growth if community benefits and local jobs are ironclad." },
+        { face: "dot", role: "Former U.S. Transportation Secretary", text: "Green Line and Metra Electric help, though gameday arterials and station capacity need real upgrades." },
+        { face: "worker", role: "Concessions Employee", text: "Green Line and Metra Electric are way easier than driving out to the northwest suburbs for shift work." }
+      ],
+      sentiment: {
+        domed: {
+          owner: [82, "“Michael Reese in Bronzeville has room to build and a dome for winter concerts, George, just watch the hospital cleanup bill on my fur fund!”", "Dev: 8.5", "Roof: 9.5"],
+          fans: [89, "“Bronzeville Bears with 10/10 fight song pride and L-train access! Just gotta clear out da old hospital dirt first.”", "Song: 10.0", "View: 8.2"],
+          nfl: [87, "“Chicago market and dome checks the boxes, though brownfield cleanup timeline adds execution risk.”", "Dome: 9.6", "Site: 7.8"]
+        },
+        open: {
+          owner: [54, "“Hospital cleanup costs plus no winter dome events? That squeezes my luxury budget, George.”", "Dev: 8.5", "Roof: 3.8"],
+          fans: [81, "“South Side city vibe and 10/10 fight song, though winter winds off the lake will bite.”", "Song: 10.0", "View: 8.2"],
+          nfl: [56, "“No roof means no Super Bowl or Final Four bid for the league.”", "Dome: 3.5", "Site: 7.8"]
+        }
+      },
+      skylineSvg: `
+        <svg viewBox="0 0 420 130" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="130" fill="#bae6fd"/>
+          <rect x="45" y="48" width="24" height="54" fill="#475569" stroke="#0f233c" stroke-width="2"/>
+          <rect x="76" y="34" width="26" height="68" fill="#334155" stroke="#0f233c" stroke-width="2"/>
+          <rect x="108" y="44" width="22" height="58" fill="#64748b" stroke="#0f233c" stroke-width="2"/>
+          <rect x="0" y="92" width="420" height="38" fill="#65a30d" stroke="#0f233c" stroke-width="2"/>
+          <rect x="270" y="84" width="150" height="14" fill="#38bdf8" stroke="#0f233c" stroke-width="2"/>
+          <path d="M0,0 L420,0 L420,30 Q210,4 0,30 Z" fill="#0f233c"/>
+        </svg>`
+    },
+    southworks: {
+      name: "U.S. Steel South Works",
+      fullName: "U.S. Steel South Works (South Side Lakefront)",
+      coords: [505, 316],
+      charHeadline: "<span>U.S. Steel South Works:</span> Massive South Side lakefront acreage on Lake Michigan, but needs heavy brownfield cleanup &amp; new transit links.",
+      charPills: [
+        { text: "Site/Transit Tab: ~$690M", orange: true },
+        { text: "Lakefront Steel Acreage", orange: false },
+        { text: "Needs Rail & Cleanup", orange: false }
+      ],
+      viewLabel: "Lake Michigan South Shore",
+      viewScore: "8.8/10",
+      viewScoreNum: 88,
+      viewDesc: "Wide-open Lake Michigan water views on the far South Side lakefront.",
+      songScore: "10.0 / 10",
+      songScoreNum: 100,
+      songPct: 100,
+      songColor: "#2ecc71",
+      lyricHtml: "“Bear down, <strong>Chicago</strong> Bears... Pride and joy of <strong>Illinois</strong>!”",
+      songFootnote: "100% Chicago, 100% Illinois, sitting right on the Lake Michigan shoreline.",
+      devScore: "9.0/10",
+      devHeadline: "Huge Lakefront Industrial Brownfield Acreage",
+      devSub: "Massive land scale on Lake Michigan, far from Loop hotels",
+      devItems: [
+        { label: "Land Scale", val: "Hundreds of Lakefront Acres" },
+        { label: "Waterfront", val: "Direct Lake Michigan Edge" },
+        { label: "Transit Gap", val: "Needs Rail & Road Buildout" },
+        { label: "Commute", val: "Long Haul From NW Suburbs" }
+      ],
+      devNote: "Gives ownership huge lakefront scale on the South Side, but heavy steel-mill remediation and long commutes from the suburbs are big hurdles.",
+      infraCost: 690,
+      infraPenalty: 22,
+      infraDesc: "Brownfield cleanup, rail spurs & lakefront access roads",
+      infraTag: "~$690M Site & Transit Buildout Ask",
+      starCost: 260,
+      starPenalty: 9,
+      starTag: "~$260M Sales Tax Capture",
+      exemptCost: 220,
+      exemptPenalty: 8,
+      exemptDesc: "Chicago Stadium Authority owns stadium",
+      exemptTag: "~$220M Local Tax Exemption",
+      soldierCost: 600,
+      dealAlert: "⚠️ South Works reality check, George: Big lakefront acreage and 10/10 fight song pride, but ~$690M in mill cleanup and transit/road buildout plus a long suburban trek.",
+      advisors: [
+        { face: "pat", role: "Pat Ryan Jr. (Stadium Builder)", text: "South Works has serious acreage, but former steel-mill sites demand major environmental engineering and utility extensions before you build." },
+        { face: "jb", role: "Gov. JB Pritzker", text: "HB 881 keeps direct stadium construction off the state tab, and big infrastructure packages face steep scrutiny in Springfield." },
+        { face: "brandon", role: "Mayor Brandon Johnson", text: "Reclaiming South Works for the South Side would be historic if we lock in community wealth, cleanup standards, and transit access." },
+        { face: "dot", role: "Former U.S. Transportation Secretary", text: "Moving 65,000 people to the far South Side lakefront requires serious rail and expressway capacity upgrades." },
+        { face: "worker", role: "Concessions Employee", text: "A long trip down to South Works without direct L service makes late-night shifts tough after games and concerts." }
+      ],
+      sentiment: {
+        domed: {
+          owner: [85, "“Huge lakefront land at South Works and a dome for winter concerts, George! Just don't make me pay $690M to clean up old steel slag.”", "Dev: 9.0", "Roof: 9.5"],
+          fans: [78, "“Lake Michigan views and 10/10 fight song pride, though getting out to South Works from da suburbs takes all afternoon!”", "Song: 10.0", "View: 8.8"],
+          nfl: [83, "“Big lakefront footprint and dome help, but distance from downtown hotels and transit buildout need work.”", "Dome: 9.6", "Access: 6.2"]
+        },
+        open: {
+          owner: [53, "“Heavy mill cleanup plus no winter dome revenue? That takes a big bite out of my fur-coat fund.”", "Dev: 9.0", "Roof: 3.8"],
+          fans: [70, "“Right on Lake Michigan with 10/10 fight song pride, but lake winds off the water in December will freeze your socks off.”", "Song: 10.0", "View: 8.8"],
+          nfl: [52, "“No roof means no Super Bowl or Final Four bid for the league.”", "Dome: 3.5", "Access: 6.2"]
+        }
+      },
+      skylineSvg: `
+        <svg viewBox="0 0 420 130" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="130" fill="#bae6fd"/>
+          <rect x="0" y="76" width="420" height="54" fill="#38bdf8" stroke="#0f233c" stroke-width="2"/>
+          <polygon points="90,74 90,50 108,71" fill="#ffffff" stroke="#0f233c" stroke-width="2"/>
+          <rect x="230" y="64" width="70" height="14" fill="#64748b" stroke="#0f233c" stroke-width="2"/>
+          <rect x="315" y="58" width="65" height="20" fill="#475569" stroke="#0f233c" stroke-width="2"/>
+          <path d="M0,0 L420,0 L420,30 Q210,4 0,30 Z" fill="#0f233c"/>
+        </svg>`
+    },
     hammond: {
       name: "Hammond, IN",
       fullName: "Hammond, Indiana",
-      coords: [618, 315],
+      coords: [628, 342],
       charHeadline: "<span>Hammond, IN:</span> $0 Illinois road tab, but Indiana taxpayers pay ~$1B+ while IL loses all tax revenue.",
       charPills: [
         { text: "IL Road Tab: $0 (IN Pays ~$1B+)", orange: true },
@@ -1619,16 +1794,20 @@
   };
 
   let tallyState = {
-    total: 1312,
-    sites: { bridgeport: 642, arlington: 354, lakefront: 256, hammond: 60 },
+    total: 1540,
+    sites: { bridgeport: 642, arlington: 354, lakefront: 256, reese: 118, southworks: 110, hammond: 60 },
     combos: {
       bridgeport_domed: 568,
       arlington_domed: 318,
       lakefront_domed: 184,
+      reese_domed: 96,
+      southworks_domed: 88,
       bridgeport_open: 74,
       lakefront_open: 72,
       hammond_domed: 48,
       arlington_open: 36,
+      reese_open: 22,
+      southworks_open: 22,
       hammond_open: 12
     }
   };
@@ -1639,7 +1818,7 @@
   let hasVotedThisSession = false;
 
   try {
-    const saved = localStorage.getItem("bdw_george_v7");
+    const saved = localStorage.getItem("bdw_george_v8");
     if (saved) tallyState = JSON.parse(saved);
   } catch (e) {}
 
@@ -1694,7 +1873,7 @@
       hasVotedThisSession = true;
 
       try {
-        localStorage.setItem("bdw_george_v7", JSON.stringify(tallyState));
+        localStorage.setItem("bdw_george_v8", JSON.stringify(tallyState));
       } catch (e) {}
 
       if (GOOGLE_SCRIPT_URL) {
@@ -1722,14 +1901,14 @@
     const total = Math.max(tallyState.total, 1);
     document.getElementById("totalVotesBadge").textContent = `${total.toLocaleString()} Owner Calls Logged`;
 
-    const siteOrder = ["bridgeport", "arlington", "lakefront", "hammond"];
+    const siteOrder = ["bridgeport", "arlington", "lakefront", "reese", "southworks", "hammond"];
     document.getElementById("siteTallyBars").innerHTML = siteOrder.map(key => {
       const count = tallyState.sites[key] || 0;
       const pct = Math.round((count / total) * 100);
       return `
         <div class="bar-row">
           <div class="bar-label-row">
-            <span>${SITES[key].shortName}</span>
+            <span>${SITES[key].name}</span>
             <span>${pct}% (${count.toLocaleString()})</span>
           </div>
           <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;"></div></div>
@@ -1741,10 +1920,14 @@
       bridgeport_domed: "35th & Shields + Domed",
       arlington_domed: "Arlington Heights + Domed",
       lakefront_domed: "Museum Campus + Domed",
-      lakefront_open: "Museum Campus + Open-Air",
+      reese_domed: "Michael Reese + Domed",
+      southworks_domed: "South Works + Domed",
       bridgeport_open: "35th & Shields + Open-Air",
+      lakefront_open: "Museum Campus + Open-Air",
       hammond_domed: "Hammond, IN + Domed",
       arlington_open: "Arlington Heights + Open-Air",
+      reese_open: "Michael Reese + Open-Air",
+      southworks_open: "South Works + Open-Air",
       hammond_open: "Hammond, IN + Open-Air"
     };
 
@@ -1829,7 +2012,7 @@
     if (!costs.infra) {
       penalty += s.infraPenalty;
       shiftedCost += s.infraCost;
-      shiftedItems.push(`~$${s.infraCost}M in roads/rail`);
+      shiftedItems.push(`~$${s.infraCost}M in roads/rail/site prep`);
     }
     if (!costs.star) {
       penalty += s.starPenalty;
@@ -1892,7 +2075,6 @@
     scoreNumEl.style.transform = "scale(1.12)";
     setTimeout(() => { scoreNumEl.style.transform = "scale(1)"; }, 220);
 
-    // Animate overall bar chart from left to right
     const barFill = document.getElementById("overallChartFill");
     const barPctText = document.getElementById("overallChartPctText");
     barFill.style.width = "0%";
@@ -2091,7 +2273,7 @@
     }
 
     document.getElementById("mapStatusPill").textContent = `${s.name} • ${roofName}`;
-    document.getElementById("currentVoteSummary").textContent = `${s.name} • ${roofName}`;
+    document.getElementById("currentVoteSummary").textContent = `${s.fullName} • ${roofName}`;
     document.getElementById("cabinetSitePill").textContent = `Advising on: ${s.name}`;
 
     document.getElementById("devBadge").textContent = `Score: ${s.devScore}`;
