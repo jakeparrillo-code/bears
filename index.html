@@ -101,7 +101,7 @@
     }
     .share-top-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px #000000; }
 
-    /* STEP 1: COMPACT MOBILE SINGLE-VIEWPORT HOME SCREEN */
+    /* STEP 1: COMPACT SINGLE-VIEWPORT MOBILE HOME SCREEN */
     .step-one-screen {
       padding: 12px;
       background: var(--navy-light);
@@ -178,7 +178,6 @@
       color: var(--navy);
     }
 
-    /* COMPACT ROOF TOGGLE */
     .roof-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .roof-btn {
       padding: 9px 8px;
@@ -198,7 +197,6 @@
     }
     .roof-btn.active { background: var(--navy); color: #ffffff; box-shadow: 0 0 0 2px var(--orange); }
 
-    /* COMPACT 2x2 SITE PILLS */
     .home-site-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -244,127 +242,7 @@
     }
     .cta-next-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--navy); }
 
-    /* STEP 2: GEORGE'S DECISION ROOM */
-    .step-two-bar { background: #ffffff; padding: 14px 16px; border-bottom: 4px solid var(--navy); }
-    .profile-summary-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--navy-light);
-      border: 2px solid var(--navy);
-      border-radius: 8px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .strip-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .strip-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .quick-roof-switch {
-      display: inline-flex;
-      background: #ffffff;
-      border: 2px solid var(--navy);
-      border-radius: 7px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-    .quick-roof-btn {
-      border: none;
-      background: #ffffff;
-      color: var(--navy);
-      font-size: 11.5px;
-      font-weight: 900;
-      padding: 6px 11px;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-    .quick-roof-btn + .quick-roof-btn { border-left: 2px solid var(--navy); }
-    .quick-roof-btn.active { background: var(--navy); color: #ffffff; }
-    .quick-roof-btn.active span { color: var(--orange); }
-
-    .site-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    @media (max-width: 680px) { .site-grid { grid-template-columns: repeat(2, 1fr); } }
-    .site-btn {
-      background: #ffffff;
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-      border-radius: 8px;
-      padding: 10px 8px;
-      text-align: left;
-      cursor: pointer;
-    }
-    .site-btn.active { background: var(--orange); color: #ffffff; transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--navy); }
-    .site-btn .site-title { font-weight: 900; font-size: 14px; display: block; line-height: 1.2; }
-    .site-btn .site-tag { font-size: 11px; font-weight: 700; opacity: 0.9; display: block; margin-top: 2px; }
-
-    /* SITE KEY CHARACTERISTICS CALLOUT */
-    .site-char-box {
-      margin-top: 12px;
-      background: var(--navy);
-      color: #ffffff;
-      border: 3px solid var(--orange);
-      border-radius: 10px;
-      padding: 11px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .site-char-headline { font-size: 14px; font-weight: 900; color: #ffffff; }
-    .site-char-headline span { color: var(--orange); text-transform: uppercase; margin-right: 6px; }
-    .site-char-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .char-chip { background: #ffffff; color: var(--navy); font-size: 11px; font-weight: 900; padding: 4px 9px; border-radius: 6px; }
-    .char-chip.orange { background: var(--orange); color: #ffffff; }
-
-    /* BEARS STADIUM SITE OPTIONS MAP */
-    .map-section { padding: 14px 16px 0 16px; }
-    .map-card { background: #ffffff; border: var(--border); box-shadow: var(--shadow); border-radius: 12px; overflow: hidden; }
-    .map-topbar {
-      background: var(--navy);
-      color: #ffffff;
-      padding: 10px 14px;
-      border-bottom: 3px solid var(--navy);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .map-topbar h2 { font-size: 15px; font-weight: 900; text-transform: uppercase; }
-    .map-pill {
-      font-size: 11px;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 99px;
-      background: var(--orange);
-      color: #ffffff;
-      border: 2px solid #ffffff;
-    }
-    .map-canvas-wrap { width: 100%; background: #f8fafc; }
-    svg.vintage-map { width: 100%; height: auto; display: block; min-height: 290px; }
-    @media (max-width: 600px) { svg.vintage-map { min-height: 330px; } }
-    .map-pin-group { cursor: pointer; }
-    .map-pin-group:hover .pin-tag { fill: var(--orange); }
-    .map-pin-group:hover .pin-text { fill: #ffffff; }
-
-    @keyframes stadiumPlop {
-      0% { transform: scale(0.25) translateY(-42px); opacity: 0; }
-      65% { transform: scale(1.12) translateY(4px); opacity: 1; }
-      85% { transform: scale(0.96) translateY(-1px); opacity: 1; }
-      100% { transform: scale(1) translateY(0px); opacity: 1; }
-    }
-    @keyframes fanCheer {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    .plop-anim { animation: stadiumPlop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .superfan-bounce { animation: fanCheer 1.1s infinite ease-in-out; }
-
-    /* STAKEHOLDER SENTIMENT METER */
+    /* STEP 2: IMMEDIATE SCORE FIRST */
     .sentiment-bar { padding: 14px 16px 0 16px; }
     .sentiment-card {
       background: var(--navy);
@@ -384,29 +262,135 @@
       padding-bottom: 10px;
       border-bottom: 2px solid #29466b;
     }
-    .sentiment-title { font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
+    .sentiment-title { font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; color: #ffffff; }
     .overall-pill {
       background: var(--orange);
       color: #ffffff;
       border: 2px solid #ffffff;
       border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 16px;
+      padding: 6px 14px;
+      font-size: 18px;
       font-weight: 900;
     }
-    .overall-pill small { font-size: 10px; font-weight: 700; display: block; }
+    .overall-pill small { font-size: 10px; font-weight: 700; display: block; letter-spacing: 0.04em; }
+
     .sentiment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 680px) { .sentiment-grid { grid-template-columns: 1fr; } }
-    .sent-item { background: #183354; border: 2px solid #3b5b82; border-radius: 8px; padding: 10px; }
+    @media (max-width: 720px) { .sentiment-grid { grid-template-columns: 1fr; } }
+
+    .sent-item {
+      background: #183354;
+      border: 2px solid #3b5b82;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
     .sent-head { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 13px; margin-bottom: 6px; gap: 4px; }
     .sent-weight { font-size: 10px; color: #cbd5e1; font-weight: 700; }
     .sent-score { background: #ffffff; color: var(--navy); padding: 2px 7px; border-radius: 4px; font-size: 12px; transition: transform 0.25s ease; white-space: nowrap; }
-    .sent-track { width: 100%; height: 11px; background: #0b192c; border: 1.5px solid #476b99; border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+    .sent-track { width: 100%; height: 11px; background: #0b192c; border: 1.5px solid #476b99; border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
     .sent-fill { height: 100%; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease; }
-    .sent-note { font-size: 11px; color: #f1f5f9; line-height: 1.3; }
-    .mccaskey-factors { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap; }
+
+    .score-quote-box {
+      background: #0f233c;
+      border-left: 3px solid var(--orange);
+      border-radius: 4px;
+      padding: 7px 8px;
+      margin-bottom: 6px;
+    }
+    .score-quote-speaker {
+      display: block;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 2px;
+      letter-spacing: 0.03em;
+    }
+    .score-quote-text {
+      font-size: 11.5px;
+      color: #ffffff;
+      line-height: 1.35;
+      font-style: italic;
+    }
+
+    .mccaskey-factors { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
     .mc-tag { background: #0f233c; border: 1px solid var(--orange); color: #ffffff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
     .mc-tag.penalty { background: #450a0a; border-color: #f87171; color: #fecaca; }
+
+    /* BEARS STADIUM SITE OPTIONS MAP (PICK ON MAP TO CHANGE SCORE) */
+    .map-section { padding: 14px 16px 0 16px; }
+    .map-card { background: #ffffff; border: var(--border); box-shadow: var(--shadow); border-radius: 12px; overflow: hidden; }
+    .map-topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-bottom: 3px solid var(--navy);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .map-topbar-left h2 { font-size: 15px; font-weight: 900; text-transform: uppercase; }
+    .map-topbar-left span { font-size: 11px; color: #cbd5e1; font-weight: 600; display: block; }
+
+    .quick-roof-switch {
+      display: inline-flex;
+      background: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .quick-roof-btn {
+      border: none;
+      background: #1e3a5f;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 6px 11px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .quick-roof-btn + .quick-roof-btn { border-left: 2px solid #ffffff; }
+    .quick-roof-btn.active { background: var(--orange); color: #ffffff; }
+
+    .map-canvas-wrap { width: 100%; background: #f8fafc; }
+    svg.vintage-map { width: 100%; height: auto; display: block; min-height: 290px; }
+    @media (max-width: 600px) { svg.vintage-map { min-height: 330px; } }
+    .map-pin-group { cursor: pointer; }
+    .map-pin-group:hover .pin-tag { fill: var(--orange); }
+    .map-pin-group:hover .pin-text { fill: #ffffff; }
+
+    .site-char-strip {
+      background: var(--navy-light);
+      border-top: 3px solid var(--navy);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .site-char-headline { font-size: 13px; font-weight: 800; color: var(--navy); }
+    .site-char-headline span { color: var(--orange-dark); font-weight: 900; text-transform: uppercase; margin-right: 5px; }
+    .site-char-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .char-chip { background: #ffffff; color: var(--navy); border: 1.5px solid var(--navy); font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 6px; }
+    .char-chip.orange { background: var(--orange); color: #ffffff; border-color: var(--navy); }
+
+    @keyframes stadiumPlop {
+      0% { transform: scale(0.25) translateY(-42px); opacity: 0; }
+      65% { transform: scale(1.12) translateY(4px); opacity: 1; }
+      85% { transform: scale(0.96) translateY(-1px); opacity: 1; }
+      100% { transform: scale(1) translateY(0px); opacity: 1; }
+    }
+    @keyframes fanCheer {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .plop-anim { animation: stadiumPlop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .superfan-bounce { animation: fanCheer 1.1s infinite ease-in-out; }
 
     /* ELEVATED TAXPAYER TAB SPOTLIGHT */
     .taxpayer-spotlight { padding: 14px 16px 0 16px; }
@@ -537,7 +521,7 @@
       color: #7f1d1d;
     }
 
-    /* GEORGE'S 8-MEMBER KITCHEN CABINET */
+    /* GEORGE'S KITCHEN CABINET */
     .cabinet-section { padding: 14px 16px 0 16px; }
     .cabinet-card { background: #ffffff; border: var(--border); box-shadow: var(--shadow); border-radius: 12px; padding: 14px; }
     .cabinet-header {
@@ -561,10 +545,6 @@
       border: 2px solid var(--navy);
       border-radius: 10px;
       padding: 10px;
-    }
-    .advisor-box.highlight-mike {
-      background: var(--orange-tint);
-      border-color: var(--orange);
     }
     .advisor-face {
       width: 48px;
@@ -768,54 +748,87 @@
     </div>
   </section>
 
-  <!-- STEP 2: GEORGE'S DECISION ROOM -->
+  <!-- STEP 2: IMMEDIATE SCORE FIRST, THEN INTERACTIVE MAP -->
   <div id="step2Screen" class="hidden">
-    <div class="step-two-bar">
-      <div class="profile-summary-strip">
-        <div class="strip-left">
-          <span>👔 Playing as: <strong>George McCaskey (Chairman)</strong></span>
+
+    <!-- 1. STAKEHOLDER SENTIMENT METER (SHOWN IMMEDIATELY AT TOP) -->
+    <div class="sentiment-bar">
+      <div class="sentiment-card">
+        <div class="sentiment-header">
+          <div>
+            <div class="sentiment-title">Who Backs Your Call, George?</div>
+            <div style="font-size:12px; color:#cbd5e1; font-weight:700;" id="sentContextLabel">35th &amp; Shields • Domed Stadium</div>
+          </div>
+          <div class="overall-pill">
+            <div>
+              <small>OVERALL WEIGHTED SCORE</small>
+              <span id="overallWeightedScore">94 / 100</span>
+            </div>
+          </div>
         </div>
-        <div class="strip-right">
-          <span style="font-size:11px; text-transform:uppercase; color:#475569;">Style:</span>
-          <div class="quick-roof-switch" role="group" aria-label="Stadium Style Toggle">
-            <button class="quick-roof-btn active" id="quickDomed" onclick="setRoof('domed', true)"><span>🏟️</span> Domed</button>
-            <button class="quick-roof-btn" id="quickOpen" onclick="setRoof('open', true)"><span>❄️</span> Open-Air</button>
+
+        <div class="sentiment-grid">
+          <!-- LEFT: MCCASKEY FAMILY + BROTHER MICHAEL QUOTE -->
+          <div class="sent-item">
+            <div>
+              <div class="sent-head">
+                <span>👨‍👩‍👧‍👦 McCaskey Family <span class="sent-weight">(50%)</span></span>
+                <span class="sent-score" id="sentOwnerScore">93 / 100</span>
+              </div>
+              <div class="sent-track"><div class="sent-fill" id="sentOwnerFill" style="width:93%; background:#2ecc71;"></div></div>
+              <div class="score-quote-box">
+                <span class="score-quote-speaker">Your Brother Michael</span>
+                <p class="score-quote-text" id="sentOwnerQuote"></p>
+              </div>
+            </div>
+            <div class="mccaskey-factors" id="mccaskeyFactors"></div>
+          </div>
+
+          <!-- MIDDLE: SUPER FANS + BILL SWERSKI QUOTE -->
+          <div class="sent-item">
+            <div>
+              <div class="sent-head">
+                <span>📣 Super Fans <span class="sent-weight">(25%)</span></span>
+                <span class="sent-score" id="sentFanScore">97 / 100</span>
+              </div>
+              <div class="sent-track"><div class="sent-fill" id="sentFanFill" style="width:97%; background:#2ecc71;"></div></div>
+              <div class="score-quote-box">
+                <span class="score-quote-speaker">Bill Swerski (SuperFan)</span>
+                <p class="score-quote-text" id="sentFanQuote"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: THE NFL + ROGER GOODELL QUOTE -->
+          <div class="sent-item">
+            <div>
+              <div class="sent-head">
+                <span>🏈 The NFL <span class="sent-weight">(25%)</span></span>
+                <span class="sent-score" id="sentNflScore">96 / 100</span>
+              </div>
+              <div class="sent-track"><div class="sent-fill" id="sentNflFill" style="width:96%; background:#2ecc71;"></div></div>
+              <div class="score-quote-box">
+                <span class="score-quote-speaker">Roger Goodell (Commissioner)</span>
+                <p class="score-quote-text" id="sentNflQuote"></p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-
-      <span class="ctrl-label">Switch Sites Anytime to Compare Fallout:</span>
-      <div class="site-grid" id="siteGrid">
-        <button class="site-btn" data-site="arlington" onclick="selectSite('arlington', true)">
-          <span class="site-title">Arlington Heights</span>
-          <span class="site-tag">NW Suburbs • Route 53</span>
-        </button>
-        <button class="site-btn active" data-site="bridgeport" onclick="selectSite('bridgeport', true)">
-          <span class="site-title">35th &amp; Shields</span>
-          <span class="site-tag">Bridgeport • 3 Rail Lines</span>
-        </button>
-        <button class="site-btn" data-site="lakefront" onclick="selectSite('lakefront', true)">
-          <span class="site-title">Museum Campus</span>
-          <span class="site-tag">Lakefront • Already Play Here</span>
-        </button>
-        <button class="site-btn" data-site="hammond" onclick="selectSite('hammond', true)">
-          <span class="site-title">Hammond, IN</span>
-          <span class="site-tag">Across State Line</span>
-        </button>
-      </div>
-
-      <div class="site-char-box" id="siteCharBox">
-        <div class="site-char-headline" id="siteCharHeadline"></div>
-        <div class="site-char-pills" id="siteCharPills"></div>
-      </div>
     </div>
 
-    <!-- BEARS STADIUM SITE OPTIONS MAP -->
+    <!-- 2. BEARS STADIUM SITE OPTIONS MAP (TAP ANY SITE OR ROOF TO CHANGE SCORE) -->
     <div class="map-section">
       <div class="map-card">
         <div class="map-topbar">
-          <h2>Bears Stadium Site Options</h2>
-          <span class="map-pill" id="mapStatusPill">35th &amp; Shields • Domed</span>
+          <div class="map-topbar-left">
+            <h2>Bears Stadium Site Options</h2>
+            <span>Tap any site on the map or switch the roof style to update your score</span>
+          </div>
+          <div class="quick-roof-switch" role="group" aria-label="Stadium Style Toggle">
+            <button class="quick-roof-btn active" id="quickDomed" onclick="setRoof('domed', true)">🏟️ Domed</button>
+            <button class="quick-roof-btn" id="quickOpen" onclick="setRoof('open', true)">❄️ Open-Air</button>
+          </div>
         </div>
         <div class="map-canvas-wrap">
           <svg class="vintage-map" viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg">
@@ -925,62 +938,20 @@
             </g>
           </svg>
         </div>
-      </div>
-    </div>
-
-    <!-- STAKEHOLDER SENTIMENT METER (3 COLUMNS: FAMILY, FANS, NFL - VIEW & SONG FACTORED INTO EACH) -->
-    <div class="sentiment-bar">
-      <div class="sentiment-card">
-        <div class="sentiment-header">
-          <div>
-            <div class="sentiment-title">Who Backs Your Call, George?</div>
-            <div style="font-size:11px; color:#cbd5e1;" id="sentContextLabel">35th &amp; Shields • Domed Stadium</div>
-          </div>
-          <div class="overall-pill">
-            <div>
-              <small>OVERALL WEIGHTED SCORE</small>
-              <span id="overallWeightedScore">94 / 100</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="sentiment-grid">
-          <div class="sent-item">
-            <div class="sent-head">
-              <span>👨‍👩‍👧‍👦 Family <span class="sent-weight">(50%)</span></span>
-              <span class="sent-score" id="sentOwnerScore">93 / 100</span>
-            </div>
-            <div class="sent-track"><div class="sent-fill" id="sentOwnerFill" style="width:93%; background:#2ecc71;"></div></div>
-            <div class="sent-note" id="sentOwnerNote"></div>
-            <div class="mccaskey-factors" id="mccaskeyFactors"></div>
-          </div>
-          <div class="sent-item">
-            <div class="sent-head">
-              <span>📣 Bears Fans <span class="sent-weight">(25%)</span></span>
-              <span class="sent-score" id="sentFanScore">97 / 100</span>
-            </div>
-            <div class="sent-track"><div class="sent-fill" id="sentFanFill" style="width:97%; background:#2ecc71;"></div></div>
-            <div class="sent-note" id="sentFanNote"></div>
-          </div>
-          <div class="sent-item">
-            <div class="sent-head">
-              <span>🏈 The NFL <span class="sent-weight">(25%)</span></span>
-              <span class="sent-score" id="sentNflScore">96 / 100</span>
-            </div>
-            <div class="sent-track"><div class="sent-fill" id="sentNflFill" style="width:96%; background:#2ecc71;"></div></div>
-            <div class="sent-note" id="sentNflNote"></div>
-          </div>
+        <div class="site-char-strip">
+          <div class="site-char-headline" id="siteCharHeadline"></div>
+          <div class="site-char-pills" id="siteCharPills"></div>
         </div>
       </div>
     </div>
 
-    <!-- PROMINENT TAXPAYER TAB & PUBLIC SUBSIDY TRACKER -->
+    <!-- 3. PROMINENT TAXPAYER TAB & PUBLIC SUBSIDY TRACKER -->
     <div class="taxpayer-spotlight">
       <div class="tax-card-hero">
         <div class="tax-hero-top">
           <div>
             <h2>💸 The Taxpayer Tab (Toggle Who Pays What)</h2>
-            <p id="taxSubtitle">Try flipping the subsidies below to "Bears Pay" and watch how your family reacts:</p>
+            <p id="taxSubtitle">Try flipping the subsidies below to "Bears Pay" and watch how the McCaskey Family score reacts:</p>
           </div>
           <div class="tax-big-counter">
             <small id="taxCounterLabel">Total Illinois Taxpayer Bill</small>
@@ -1043,18 +1014,18 @@
       </div>
     </div>
 
-    <!-- GEORGE'S 8-MEMBER KITCHEN CABINET -->
+    <!-- 4. GEORGE'S KITCHEN CABINET (REMAINING VOICES) -->
     <div class="cabinet-section">
       <div class="cabinet-card">
         <div class="cabinet-header">
-          <h2>George's Kitchen Cabinet (8 Voices in Your Ear)</h2>
+          <h2>More Voices in George's Ear</h2>
           <span class="pill" id="cabinetSitePill">Advising on: 35th &amp; Shields</span>
         </div>
         <div class="cabinet-grid" id="advisorList"></div>
       </div>
     </div>
 
-    <!-- STREAMLINED 4 MODULES -->
+    <!-- 5. STREAMLINED 4 MODULES -->
     <div class="modules-grid">
       <!-- 1. UTILIZATION -->
       <div class="card">
@@ -1133,7 +1104,7 @@
       </div>
     </div>
 
-    <!-- THE OWNER'S BOX TALLY BOARD -->
+    <!-- 6. THE OWNER'S BOX TALLY BOARD -->
     <div class="tally-section">
       <div class="tally-card">
         <div class="tally-header">
@@ -1161,7 +1132,7 @@
       </div>
     </div>
 
-    <!-- GROUP CHAT VIRAL RECEIPT -->
+    <!-- 7. GROUP CHAT VIRAL RECEIPT -->
     <div class="receipt-section">
       <strong style="font-size:13px; text-transform:uppercase; display:block; margin-bottom:8px;">Drop George's Official Call in Your Group Chat:</strong>
       <div class="receipt-box" id="receiptText"></div>
@@ -1181,10 +1152,7 @@
   const GOOGLE_SCRIPT_URL = "";
 
   const FACES = {
-    mike: `<svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" fill="#fff3ed"/><path d="M4,44 C6,26 38,26 40,44 Z" fill="#7c5a3c" stroke="#0f233c" stroke-width="2"/><path d="M11,27 Q22,34 33,27 Q36,35 32,42 L12,42 Q8,35 11,27 Z" fill="#a47c56" stroke="#0f233c" stroke-width="1.5"/><circle cx="22" cy="17" r="9.5" fill="#fed7aa" stroke="#0f233c" stroke-width="2"/><path d="M12,15 C13,6 31,6 32,15 C29,11 15,11 12,15 Z" fill="#cbd5e1" stroke="#0f233c" stroke-width="1.5"/><rect x="15" y="15" width="5" height="3" fill="#0f233c"/><rect x="24" y="15" width="5" height="3" fill="#0f233c"/><path d="M18,22 Q22,20 26,22" stroke="#0f233c" stroke-width="1.8" fill="none"/></svg>`,
     pat: `<svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" fill="#eef4fa"/><path d="M8,44 C10,30 34,30 36,44" fill="#0f233c"/><polygon points="22,31 19,43 25,43" fill="#e85d1a"/><circle cx="22" cy="18" r="9.5" fill="#fdba74" stroke="#0f233c" stroke-width="2"/><path d="M12,14 L32,14 C31,7 13,7 12,14 Z" fill="#ffffff" stroke="#0f233c" stroke-width="1.8"/><rect x="11" y="13" width="22" height="2.5" fill="#e85d1a"/><circle cx="18.5" cy="18" r="1.4" fill="#0f233c"/><circle cx="25.5" cy="18" r="1.4" fill="#0f233c"/><path d="M18,23 Q22,26 26,23" stroke="#0f233c" stroke-width="1.8" fill="none"/></svg>`,
-    bob: `<svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" fill="#eef4fa"/><path d="M6,44 C8,29 36,29 38,44" fill="#0f233c"/><rect x="15" y="33" width="14" height="8" rx="2" fill="#e85d1a"/><circle cx="22" cy="18" r="10" fill="#fed7aa" stroke="#0f233c" stroke-width="2"/><path d="M11,13 L33,13 L30,7 L14,7 Z" fill="#0f233c"/><rect x="11" y="12" width="22" height="3" fill="#e85d1a"/><rect x="14" y="16" width="6" height="4" fill="#0f233c"/><rect x="24" y="16" width="6" height="4" fill="#0f233c"/><path d="M15,23 Q22,19 29,23" stroke="#451a03" stroke-width="3" fill="none"/></svg>`,
-    goodell: `<svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" fill="#eef4fa"/><path d="M8,44 C10,30 34,30 36,44" fill="#1e3a5f"/><polygon points="22,31 19,43 25,43" fill="#d93829"/><circle cx="22" cy="18" r="9.5" fill="#fed7aa" stroke="#0f233c" stroke-width="2"/><path d="M13,14 C14,6 30,6 31,14" fill="#e85d1a" stroke="#0f233c" stroke-width="1.5"/><circle cx="18.5" cy="17.5" r="1.4" fill="#0f233c"/><circle cx="25.5" cy="17.5" r="1.4" fill="#0f233c"/><path d="M17,22 Q22,26 27,22" fill="#ffffff" stroke="#0f233c" stroke-width="1.5"/></svg>`,
     jb: `<svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" fill="#eef4fa"/><path d="M5,44 C7,28 37,28 39,44" fill="#0f233c"/><polygon points="22,30 18,43 26,43" fill="#2563eb"/><ellipse cx="22" cy="18" rx="11" ry="9.5" fill="#fed7aa" stroke="#0f233c" stroke-width="2"/><path d="M12,14 C13,7 31,7 32,14" fill="#334155"/><circle cx="18" cy="17.5" r="1.4" fill="#0f233c"/><circle cx="26" cy="17.5" r="1.4" fill="#0f233c"/><path d="M17,22 Q22,25 27,22" stroke="#0f233c" stroke-width="1.8" fill="none"/></svg>`,
     brandon: `<svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" fill="#eef4fa"/><path d="M8,44 C10,30 34,30 36,44" fill="#0f233c"/><polygon points="22,31 19,43 25,43" fill="#e85d1a"/><circle cx="22" cy="18" r="9.5" fill="#8d5524" stroke="#0f233c" stroke-width="2"/><rect x="13" y="8" width="18" height="5" rx="2" fill="#0f233c"/><path d="M16,21 Q22,19 28,21" stroke="#0f233c" stroke-width="2" fill="none"/><circle cx="18.5" cy="17" r="1.4" fill="#0f233c"/><circle cx="25.5" cy="17" r="1.4" fill="#0f233c"/><path d="M18,23 Q22,25 26,23" stroke="#ffffff" stroke-width="1.5" fill="none"/></svg>`,
     dot: `<svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" fill="#eef4fa"/><path d="M8,44 C10,30 34,30 36,44" fill="#0f233c"/><polygon points="22,31 19,43 25,43" fill="#e85d1a"/><circle cx="22" cy="18" r="9.5" fill="#fed7aa" stroke="#0f233c" stroke-width="2"/><path d="M13,13 Q22,6 31,13" fill="#94a3b8" stroke="#0f233c" stroke-width="1.5"/><rect x="15" y="16" width="5" height="3.5" fill="none" stroke="#0f233c" stroke-width="1.5"/><rect x="24" y="16" width="5" height="3.5" fill="none" stroke="#0f233c" stroke-width="1.5"/><path d="M18,23 Q22,25 26,23" stroke="#0f233c" stroke-width="1.8" fill="none"/></svg>`,
@@ -1257,10 +1225,7 @@
       soldierCost: 600,
       dealAlert: "💡 Strong fiscal call, George: 35th & Shields saves taxpayers ~$735M+ in new road and rail construction because 3 rail lines and 2 expressways are already built.",
       advisors: [
-        { face: "mike", highlight: true, role: "Your Brother Michael", text: "Bridgeport? Is that south of Madison? Wait. 75 acres of surface lots we can turn into luxury condos and retail? Okay, I can still afford two new sable fur coats." },
         { face: "pat", role: "Pat Ryan Jr. (Stadium Builder)", text: "You don't have to burn $850 million building roads and utilities from scratch. You're plugging a modern dome straight into existing expressways and rail." },
-        { face: "bob", role: "Bob Swerski (SuperFan)", text: "DA BEARS! Red Line, Green Line, Metra, Dan Ryan, and classic South Side tailgating. Ditka himself would ride the L to 35th Street!" },
-        { face: "goodell", role: "Roger Goodell (NFL Commissioner)", text: "Ten minutes from 45,000 downtown hotel rooms with a domed roof and iconic Loop skyline view. This checks every box for an NFL Super Bowl host." },
         { face: "jb", role: "Gov. JB Pritzker", text: "Using existing transit infrastructure instead of demanding a billion-dollar road bailout is exactly how HB 881 was meant to work." },
         { face: "brandon", role: "Mayor Brandon Johnson", text: "This keeps the Bears in Chicago, invests directly in Bridgeport and Bronzeville, and puts HB 881's local hiring rules to work on the South Side." },
         { face: "dot", role: "Former U.S. Transportation Secretary", text: "You save taxpayers ~$735M+ in road and rail buildout by plugging directly into the Red Line, Green Line, Metra, and Dan Ryan." },
@@ -1268,14 +1233,36 @@
       ],
       sentiment: {
         domed: {
-          owner: [93, "Pairs 75+ acres of lot redevelopment, iconic Loop views, and 45,000 hotel rooms with a year-round dome.", "Dev: 8.8/10", "Year-Round: 9.5/10"],
-          fans: [97, "Stays inside Chicago with $5 L/Metra rides, skyline views, 10/10 fight song pride, and warm winter seats."],
-          nfl: [96, "Domed venue with Loop skyline vistas 10 minutes from 45,000 hotel rooms unlocks a Chicago Super Bowl rotation."]
+          owner: [
+            93,
+            "“Bridgeport? Wait. 75 acres of surface lots we can turn into luxury condos and retail? Okay, I can still afford two new sable fur coats.”",
+            "Dev: 8.8/10",
+            "Year-Round: 9.5/10"
+          ],
+          fans: [
+            97,
+            "“DA BEARS! Red Line, Green Line, Metra, Dan Ryan, and classic South Side tailgating. Ditka himself would ride the L to 35th Street!”"
+          ],
+          nfl: [
+            96,
+            "“Ten minutes from 45,000 downtown hotel rooms with a domed roof and iconic Loop skyline view. This checks every box for an NFL Super Bowl host.”"
+          ]
         },
         open: {
-          owner: [65, "Gets surrounding lot development and skyline views, but loses year-round Final Four and winter concert revenue.", "Dev: 8.8/10", "Year-Round: 3.8/10"],
-          fans: [88, "Diehards love 'Bear Weather' in the city with skyline views, though winter games cap non-NFL events."],
-          nfl: [62, "The NFL rarely awards Super Bowls or Final Fours to open-air cold-weather stadiums."]
+          owner: [
+            65,
+            "“We get the 75-acre lot development, George, but without a roof we lose all the winter concerts that pay for my fur coats!”",
+            "Dev: 8.8/10",
+            "Year-Round: 3.8/10"
+          ],
+          fans: [
+            88,
+            "“Bear weather in da city with Loop skyline views! Still 10 out of 10 on the fight song, even if my polish sausage freezes in January!”"
+          ],
+          nfl: [
+            62,
+            "“Great skyline view, George, but the NFL rarely awards Super Bowls or Final Fours to open-air cold-weather stadiums.”"
+          ]
         }
       },
       skylineSvg: `
@@ -1345,10 +1332,7 @@
       soldierCost: 600,
       dealAlert: "⚠️ Tough sell, George: HB 881 stripped direct stadium construction cash, so you're asking Illinois taxpayers for ~$855M+ in suburban roads/rail plus ~$450M in diverted sales taxes.",
       advisors: [
-        { face: "mike", highlight: true, role: "Your Brother Michael", text: "George, darling, 326 acres of luxury retail and sportsbooks? Do you know how many floor-length chinchilla fur coats I can buy with that development upside? Just make the state pay for the ramps." },
         { face: "pat", role: "Pat Ryan Jr. (Stadium Builder)", text: "I built Northwestern's new stadium. Blank-slate suburban sites make vertical construction cleaner, provided local zoning and school boards don't stall you for three years." },
-        { face: "bob", role: "Bob Swerski (SuperFan)", text: "Da Bears in Arlington Heights?! Hey, as long as we got room for 400 Weber grills and polish sausage in da parking lot, DITKA approves, even if da drive on Route 53 takes two hours!" },
-        { face: "goodell", role: "Roger Goodell (NFL Commissioner)", text: "Put a roof on a 326-acre entertainment campus and we'll look at Chicago for a Super Bowl, though VIP hotel shuttles from the Loop face a 27-mile haul with zero skyline shots." },
         { face: "jb", role: "Gov. JB Pritzker", text: "HB 881 guarantees zero state dollars go toward building your stadium, George. Don't expect Springfield to write a blank check for $855 million in suburban highway interchanges." },
         { face: "brandon", role: "Mayor Brandon Johnson", text: "Walking out on the city of Chicago while leaving taxpayers holding $600 million in Soldier Field debt is unacceptable. The Bears belong in Chicago." },
         { face: "dot", role: "Former U.S. Transportation Secretary", text: "Dropping 65,000 fans onto Route 53 and one Metra line means asking taxpayers for ~$855M+ in new ramps, rails, and sewers." },
@@ -1356,14 +1340,36 @@
       ],
       sentiment: {
         domed: {
-          owner: [84, "Loves the 326-acre real estate play and dome, though school-board tax fights, $855M road delays, and zero skyline prestige weigh it down.", "Dev: 9.4/10", "Year-Round: 9.5/10"],
-          fans: [56, "NW suburban fans like it, but city fans hate $85 parking, 90-minute traffic, retention-pond views, and leaving Chicago."],
-          nfl: [74, "Likes the 326-acre campus, but 27 miles from downtown hotels with strip-mall views hurts Super Bowl appeal."]
+          owner: [
+            84,
+            "“George, darling, 326 acres of luxury retail and sportsbooks? Do you know how many floor-length chinchilla fur coats I can buy with that? Just make the state pay for the ramps.”",
+            "Dev: 9.4/10",
+            "Year-Round: 9.5/10"
+          ],
+          fans: [
+            56,
+            "“Da Bears in Arlington Heights?! Room for 400 Weber grills, sure, but $85 parking, two hours on Route 53, and no skyline view is tough on da South Side fans!”"
+          ],
+          nfl: [
+            74,
+            "“Put a roof on a 326-acre campus and we'll look at Chicago for a Super Bowl, though VIP shuttles from Loop hotels face a 27-mile haul with zero skyline shots.”"
+          ]
         },
         open: {
-          owner: [50, "Gets the 326-acre real estate play, but loses year-round winter events needed to pay down stadium bonds.", "Dev: 9.4/10", "Year-Round: 3.8/10"],
-          fans: [44, "Long suburban drive, $85 parking, no skyline view, and freezing January winds in an open bowl."],
-          nfl: [42, "No Super Bowl or Final Four without a roof, and 27 miles outside downtown Chicago."]
+          owner: [
+            50,
+            "“We get the 326-acre land play, George, but without a roof we lose all the winter events needed to pay the bonds!”",
+            "Dev: 9.4/10",
+            "Year-Round: 3.8/10"
+          ],
+          fans: [
+            44,
+            "“Two hours in Route 53 traffic, $85 to park, retention-pond views, and freezing January winds in an open bowl? Brutal!”"
+          ],
+          nfl: [
+            42,
+            "“No Super Bowl or Final Four without a roof, and 27 miles outside downtown Chicago.”"
+          ]
         }
       },
       skylineSvg: `
@@ -1422,10 +1428,7 @@
       soldierCost: 600,
       dealAlert: "⚠️ Lawmakers already rejected a lakefront subsidy. Asking taxpayers for ~$1.1B+ in Lake Shore Drive rebuilds on top of $600M in old Soldier Field debt is DOA.",
       advisors: [
-        { face: "mike", highlight: true, role: "Your Brother Michael", text: "Ugh, zero private real estate development on public parkland?! How am I supposed to fund my winter fur coat collection if we can't even build a luxury hotel?" },
         { face: "pat", role: "Pat Ryan Jr. (Stadium Builder)", text: "Building on the lakefront means years of Friends of the Parks injunctions and $1.1 billion in Lake Shore Drive deck work before you pour a yard of concrete." },
-        { face: "bob", role: "Bob Swerski (SuperFan)", text: "Greatest blimp shot in da NFL, my friend, until you're walking two miles from the Roosevelt L with a tray of bratwursts!" },
-        { face: "goodell", role: "Roger Goodell (NFL Commissioner)", text: "The NFL loves the lakefront postcard. Just tell me how you get past the environmental lawsuits before 2031." },
         { face: "jb", role: "Gov. JB Pritzker", text: "Springfield already passed on a billion-dollar lakefront infrastructure package. That money isn't walking through the door." },
         { face: "brandon", role: "Mayor Brandon Johnson", text: "Keeping the Bears on the lakefront preserves our civic tradition, though we have to protect taxpayers and public park access." },
         { face: "dot", role: "Former U.S. Transportation Secretary", text: "Rebuilding DuSable Lake Shore Drive and adding lakefront transit decks easily clears $1.1 billion in public infrastructure." },
@@ -1433,14 +1436,36 @@
       ],
       sentiment: {
         domed: {
-          owner: [66, "Unbeatable 10/10 lakefront view and year-round dome, but zero private real estate control and lawsuit delays hurt.", "Dev: 4.5/10", "Year-Round: 9.5/10"],
-          fans: [88, "10/10 lakefront skyline views and fight song pride with a roof, though tailgating and parking remain tight."],
-          nfl: [96, "The ultimate postcard Super Bowl & Draft backdrop if Chicago can ever get it built."]
+          owner: [
+            66,
+            "“Ugh, zero private real estate development on public parkland?! How am I supposed to fund my winter fur coat collection if we can't even build a luxury hotel?”",
+            "Dev: 4.5/10",
+            "Year-Round: 9.5/10"
+          ],
+          fans: [
+            88,
+            "“Greatest blimp shot in da NFL, my friend, with 10/10 lakefront views and fight song pride, even if it's a long walk from the Roosevelt L!”"
+          ],
+          nfl: [
+            96,
+            "“The NFL loves the lakefront postcard. Just tell me how you get past the environmental lawsuits before 2031.”"
+          ]
         },
         open: {
-          owner: [44, "Zero surrounding real estate development plus no winter events makes the math impossible.", "Dev: 4.5/10", "Year-Round: 3.8/10"],
-          fans: [80, "Feels like classic Soldier Field with 10/10 views, which also means freezing lakefront wind chills in December."],
-          nfl: [62, "Stunning TV shots in September, zero chance of hosting a February Super Bowl."]
+          owner: [
+            44,
+            "“Zero surrounding real estate development plus no winter events makes the family math completely impossible, George!”",
+            "Dev: 4.5/10",
+            "Year-Round: 3.8/10"
+          ],
+          fans: [
+            80,
+            "“Feels like classic Soldier Field with 10/10 lakefront views, though that lakefront wind chill in December is no joke!”"
+          ],
+          nfl: [
+            62,
+            "“Stunning TV shots in September, zero chance of hosting a February Super Bowl.”"
+          ]
         }
       },
       skylineSvg: `
@@ -1500,10 +1525,7 @@
       soldierCost: 600,
       dealAlert: "🚨 Border-war fallout: Indiana taxpayers foot ~$1.5B+ in subsidies to lure you across the border, while Chicago taxpayers are left holding ~$600M+ in unpaid Soldier Field debt.",
       advisors: [
-        { face: "mike", highlight: true, role: "Your Brother Michael", text: "Indiana? George, my bespoke Maybach literally refuses to cross the Skyway, and the refinery smoke will ruin my mink!" },
         { face: "pat", role: "Pat Ryan Jr. (Stadium Builder)", text: "Indiana can fast-track the dirt work with state cash, but you're 25 miles away from the corporate headquarters that buy $500,000 luxury suites." },
-        { face: "bob", role: "Bob Swerski (SuperFan)", text: "DA INDIANA BEARS?! Are you kiddin' me, George?! You can't sing 'Pride and joy of Illinois' next to a steel mill in Hammond!" },
-        { face: "goodell", role: "Roger Goodell (NFL Commissioner)", text: "I love a $1 billion public subsidy as much as anyone, George, but moving the charter franchise out of Illinois with refinery views triggers a massive brand headache." },
         { face: "jb", role: "Gov. JB Pritzker", text: "We passed HB 881 so you have a clear path to stay in Illinois without asking state taxpayers to bail out a billionaire franchise." },
         { face: "brandon", role: "Mayor Brandon Johnson", text: "Abandoning Chicago for Indiana after a century while leaving our city with $600 million in Soldier Field debt would never be forgiven." },
         { face: "dot", role: "Former U.S. Transportation Secretary", text: "Funneling 65,000 fans across the Skyway and I-90 tollbooths with no CTA rapid transit is a Sunday choke point." },
@@ -1511,14 +1533,36 @@
       ],
       sentiment: {
         domed: {
-          owner: [72, "Indiana offers $1B+ in state subsidies and a dome, though refinery views and corporate suites 25 miles away hurt.", "Dev: 6.4/10", "Year-Round: 9.5/10"],
-          fans: [14, "Total revolt. 0.0 fight song score, smokestack views, and leaving Illinois breaks a 100-year civic bond."],
-          nfl: [54, "Likes the public subsidy, worries about brand backlash and refinery optics from moving an iconic franchise out of state."]
+          owner: [
+            72,
+            "“Indiana? George, my bespoke Maybach literally refuses to cross the Skyway, and the refinery smoke will ruin my mink!”",
+            "Dev: 6.4/10",
+            "Year-Round: 9.5/10"
+          ],
+          fans: [
+            14,
+            "“DA INDIANA BEARS?! Are you kiddin' me, George?! You can't sing 'Pride and joy of Illinois' next to a steel mill in Hammond!”"
+          ],
+          nfl: [
+            54,
+            "“I love a $1 billion public subsidy as much as anyone, George, but moving the charter franchise out of Illinois with refinery views triggers a massive brand headache.”"
+          ]
         },
         open: {
-          owner: [34, "Nobody is moving to Indiana just to sit outside in lake-effect snow off Lake Michigan.", "Dev: 6.4/10", "Year-Round: 3.8/10"],
-          fans: [8, "Wrong state, 0.0 fight song score, no roof, refinery views, and tollway traffic. Pure misery."],
-          nfl: [28, "Zero Super Bowl appeal and massive PR headache for the league."]
+          owner: [
+            34,
+            "“Nobody is moving to Indiana just to sit outside in lake-effect snow off Lake Michigan, George!”",
+            "Dev: 6.4/10",
+            "Year-Round: 3.8/10"
+          ],
+          fans: [
+            8,
+            "“Wrong state, 0.0 fight song score, no roof, refinery views, and Skyway toll traffic. Pure misery!”"
+          ],
+          nfl: [
+            28,
+            "“Zero Super Bowl appeal and massive PR headache for the league.”"
+          ]
         }
       },
       skylineSvg: `
@@ -1560,7 +1604,7 @@
   let hasVotedThisSession = false;
 
   try {
-    const saved = localStorage.getItem("bdw_george_v5");
+    const saved = localStorage.getItem("bdw_george_v6");
     if (saved) tallyState = JSON.parse(saved);
   } catch (e) {}
 
@@ -1615,7 +1659,7 @@
       hasVotedThisSession = true;
 
       try {
-        localStorage.setItem("bdw_george_v5", JSON.stringify(tallyState));
+        localStorage.setItem("bdw_george_v6", JSON.stringify(tallyState));
       } catch (e) {}
 
       if (GOOGLE_SCRIPT_URL) {
@@ -1688,9 +1732,6 @@
     currentSite = siteKey;
     hasVotedThisSession = false;
     resetVoteButton();
-    document.querySelectorAll(".site-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.site === siteKey);
-    });
     document.querySelectorAll(".home-site-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.site === siteKey);
     });
@@ -1795,7 +1836,7 @@
   function renderSentiment() {
     const s = SITES[currentSite];
     const data = s.sentiment[currentRoof];
-    const { penalty, shiftedCost, shiftedItems } = getFamilyPenaltyInfo();
+    const { penalty, shiftedCost } = getFamilyPenaltyInfo();
 
     const baseOwnerVal = data.owner[0];
     const ownerVal = Math.max(8, baseOwnerVal - penalty);
@@ -1809,7 +1850,7 @@
     );
     document.getElementById("overallWeightedScore").textContent = `${weighted} / 100`;
 
-    const applyMeter = (prefix, score, note) => {
+    const applyMeter = (prefix, score, quoteText) => {
       const badge = document.getElementById(prefix + "Score");
       badge.textContent = score + " / 100";
       badge.style.transform = "scale(1.12)";
@@ -1818,14 +1859,14 @@
       const fill = document.getElementById(prefix + "Fill");
       fill.style.width = Math.max(score, 4) + "%";
       fill.style.backgroundColor = score >= 80 ? "#2ecc71" : score >= 55 ? "#e85d1a" : "#d93829";
-      document.getElementById(prefix + "Note").textContent = note;
+      document.getElementById(prefix + "Quote").textContent = quoteText;
     };
 
-    const ownerNote = penalty > 0
-      ? `Family revolt (-${penalty} pts): Making the Bears eat $${shiftedCost}M+ (${shiftedItems.join(", ")}) kills the family's return on investment.`
+    const mikeQuote = penalty > 0
+      ? `“Are you out of your mind, George?! If the Bears have to eat $${shiftedCost}M+ in roads and taxes ourselves, I have to sell two fur coats and cancel my Aspen chalet. Deal's off unless taxpayers pay!”`
       : data.owner[1];
 
-    applyMeter("sentOwner", ownerVal, ownerNote);
+    applyMeter("sentOwner", ownerVal, mikeQuote);
     applyMeter("sentFan", fanVal, data.fans[1]);
     applyMeter("sentNfl", nflVal, data.nfl[1]);
 
@@ -1896,7 +1937,7 @@
     const alertBox = document.getElementById("dealAlert");
     if (penalty > 0) {
       alertBox.className = "tax-alert-strip revolt";
-      alertBox.textContent = `🚨 Family Pushback (-${penalty} Family pts): Shifting ${shiftedItems.join(" + ")} ($${shiftedCost}M+ total) onto the Bears kills the ownership math. Your Brother Michael says the deal is dead unless taxpayers cover it.`;
+      alertBox.textContent = `🚨 Family Pushback (-${penalty} McCaskey Family pts): Shifting ${shiftedItems.join(" + ")} ($${shiftedCost}M+ total) onto the Bears kills the ownership math. Your Brother Michael says the deal is dead unless taxpayers cover it.`;
     } else {
       alertBox.className = "tax-alert-strip";
       alertBox.textContent = s.dealAlert;
@@ -1905,20 +1946,8 @@
 
   function renderAdvisors() {
     const s = SITES[currentSite];
-    const { penalty, shiftedCost } = getFamilyPenaltyInfo();
-
-    const advisorsList = s.advisors.map(a => {
-      if (a.face === "mike" && penalty > 0) {
-        return {
-          ...a,
-          text: `Are you out of your mind, George?! If the Bears have to eat $${shiftedCost}M+ in roads and taxes ourselves, I have to sell two fur coats and cancel my Aspen chalet. Deal's off unless taxpayers pay!`
-        };
-      }
-      return a;
-    });
-
-    document.getElementById("advisorList").innerHTML = advisorsList.map(a => `
-      <div class="advisor-box ${a.highlight ? 'highlight-mike' : ''}">
+    document.getElementById("advisorList").innerHTML = s.advisors.map(a => `
+      <div class="advisor-box">
         <div class="advisor-face">${FACES[a.face] || FACES.dot}</div>
         <div class="advisor-body">
           <strong>${a.role}</strong>
@@ -1945,7 +1974,7 @@
 🏆 Overall Score: ${weighted}
 💸 Public Taxpayer Bill: ${hit} (Bears pay ~$2.2B stadium under HB 881)
 🏙️ View: ${s.viewScore} | 🎺 Fight Song: ${s.songScore}
-📊 Approval: Family ${ownerScore} | Fans ${fanScore} | NFL ${nflScore}
+📊 Approval: Family ${ownerScore} | Super Fans ${fanScore} | NFL ${nflScore}
 👉 Make your call at BearDownWhere.com`;
 
     document.getElementById("receiptText").textContent = receiptStr;
@@ -1990,7 +2019,6 @@
       `;
     }
 
-    document.getElementById("mapStatusPill").textContent = `${s.shortName} • ${roofName}`;
     document.getElementById("currentVoteSummary").textContent = `${s.shortName} • ${roofName}`;
     document.getElementById("cabinetSitePill").textContent = `Advising on: ${s.shortName}`;
 
