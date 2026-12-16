@@ -34,9 +34,9 @@
       background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
       background-size: 20px 20px;
       color: var(--navy);
-      line-height: 1.4;
-      padding: 10px;
-      min-height: 100vh;
+      line-height: 1.35;
+      padding: 8px;
+      min-height: 100dvh;
     }
 
     .app-wrap {
@@ -44,7 +44,7 @@
       margin: 0 auto;
       background: var(--paper);
       border: 4px solid var(--navy);
-      box-shadow: 8px 8px 0px var(--navy);
+      box-shadow: 6px 6px 0px var(--navy);
       border-radius: 14px;
       overflow: hidden;
     }
@@ -55,25 +55,25 @@
     header {
       background: var(--navy);
       color: #ffffff;
-      padding: 16px 20px;
+      padding: 12px 16px;
       border-bottom: 4px solid var(--navy);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-text { cursor: pointer; }
     .brand-text h1 {
-      font-size: clamp(28px, 5.5vw, 40px);
+      font-size: clamp(24px, 5.5vw, 38px);
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.05;
       color: var(--orange);
       text-shadow: 2px 2px 0px #000000;
     }
-    .brand-text p.sub { font-size: 14px; color: #ffffff; margin-top: 4px; font-weight: 600; }
+    .brand-text p.sub { font-size: 13px; color: #ffffff; margin-top: 3px; font-weight: 600; }
 
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .back-btn {
@@ -81,8 +81,8 @@
       color: var(--navy);
       border: 2px solid #ffffff;
       font-weight: 900;
-      font-size: 12px;
-      padding: 9px 12px;
+      font-size: 11px;
+      padding: 8px 10px;
       border-radius: 8px;
       cursor: pointer;
       text-transform: uppercase;
@@ -93,162 +93,156 @@
       border: 3px solid #ffffff;
       box-shadow: 3px 3px 0px #000000;
       font-weight: 900;
-      font-size: 13px;
-      padding: 9px 14px;
+      font-size: 12px;
+      padding: 8px 12px;
       border-radius: 8px;
       cursor: pointer;
       text-transform: uppercase;
     }
     .share-top-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px #000000; }
 
-    /* STEP 1: GEORGE MCCASKEY HOME SCREEN */
-    .step-one-screen { padding: 22px 18px 28px 18px; background: var(--navy-light); }
+    /* STEP 1: COMPACT MOBILE SINGLE-VIEWPORT HOME SCREEN */
+    .step-one-screen {
+      padding: 12px;
+      background: var(--navy-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
     .step-intro-card {
-      max-width: 720px;
+      max-width: 680px;
+      width: 100%;
       margin: 0 auto;
       background: #ffffff;
-      border: 4px solid var(--navy);
-      box-shadow: 6px 6px 0px var(--navy);
-      border-radius: 14px;
-      padding: 20px;
+      border: 3px solid var(--navy);
+      box-shadow: 5px 5px 0px var(--navy);
+      border-radius: 12px;
+      padding: 14px;
     }
 
     .george-hero {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       background: var(--navy);
       color: #ffffff;
       border: 3px solid var(--orange);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
     }
     .george-photo {
-      width: 96px;
-      height: 72px;
-      border-radius: 10px;
-      border: 3px solid #ffffff;
+      width: 84px;
+      height: 64px;
+      border-radius: 8px;
+      border: 2px solid #ffffff;
       background: #1e3a5f;
       flex-shrink: 0;
       object-fit: cover;
       display: block;
     }
-    @media (max-width: 480px) {
-      .george-hero { flex-direction: column; align-items: flex-start; }
-      .george-photo { width: 100%; height: 140px; }
-    }
     .george-hero-text .role-tag {
       display: inline-block;
       background: var(--orange);
       color: #ffffff;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .george-hero-text h2 {
-      font-size: clamp(19px, 4vw, 24px);
+      font-size: clamp(16px, 4.2vw, 22px);
       font-weight: 900;
       line-height: 1.15;
       color: #ffffff;
     }
 
     .step-intro-card p.lead {
-      font-size: 14px;
-      color: #334155;
-      margin-bottom: 18px;
-      font-weight: 500;
-      line-height: 1.5;
+      font-size: 13px;
+      color: #1e293b;
+      margin-bottom: 12px;
+      font-weight: 600;
+      line-height: 1.4;
     }
-    .setup-group { margin-bottom: 18px; }
+    .setup-group { margin-bottom: 12px; }
     .ctrl-label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--navy);
     }
-    .roof-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* COMPACT ROOF TOGGLE */
+    .roof-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .roof-btn {
-      padding: 14px 10px;
-      font-size: 15px;
+      padding: 9px 8px;
+      font-size: 13.5px;
       font-weight: 900;
       border: 3px solid var(--navy);
       box-shadow: var(--shadow-sm);
-      border-radius: 10px;
+      border-radius: 8px;
       background: #ffffff;
       color: var(--navy);
       cursor: pointer;
       text-align: center;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
     }
-    .roof-btn.active { background: var(--navy); color: #ffffff; box-shadow: 0 0 0 3px var(--orange); }
-    .roof-btn.active small { color: var(--orange); }
-    .roof-btn small { font-size: 11px; font-weight: 700; color: #475569; }
+    .roof-btn.active { background: var(--navy); color: #ffffff; box-shadow: 0 0 0 2px var(--orange); }
 
+    /* COMPACT 2x2 SITE PILLS */
     .home-site-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    @media (max-width: 520px) {
-      .home-site-grid { grid-template-columns: 1fr; }
+      gap: 8px;
     }
     .home-site-btn {
       background: #ffffff;
       border: 3px solid var(--navy);
       box-shadow: var(--shadow-sm);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: left;
+      border-radius: 8px;
+      padding: 11px 10px;
+      text-align: center;
       cursor: pointer;
       transition: all 0.1s;
     }
     .home-site-btn.active {
       background: var(--orange);
       color: #ffffff;
-      transform: translate(2px, 2px);
+      transform: translate(1px, 1px);
       box-shadow: 1px 1px 0px var(--navy);
     }
     .home-site-btn strong {
       display: block;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
-    }
-    .home-site-btn span {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      opacity: 0.94;
-      margin-top: 2px;
+      line-height: 1.2;
     }
 
     .cta-next-btn {
       width: 100%;
-      margin-top: 6px;
+      margin-top: 2px;
       background: var(--orange);
       color: #ffffff;
       border: 3px solid var(--navy);
-      box-shadow: 5px 5px 0px var(--navy);
-      padding: 16px 20px;
-      font-size: 19px;
+      box-shadow: 4px 4px 0px var(--navy);
+      padding: 13px 16px;
+      font-size: 17px;
       font-weight: 900;
       border-radius: 10px;
       cursor: pointer;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
-    .cta-next-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0px var(--navy); }
+    .cta-next-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--navy); }
 
     /* STEP 2: GEORGE'S DECISION ROOM */
     .step-two-bar { background: #ffffff; padding: 14px 16px; border-bottom: 4px solid var(--navy); }
@@ -370,7 +364,7 @@
     .plop-anim { animation: stadiumPlop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .superfan-bounce { animation: fanCheer 1.1s infinite ease-in-out; }
 
-    /* STAKEHOLDER SENTIMENT METER (3 COLUMNS: FAMILY, FANS, NFL) */
+    /* STAKEHOLDER SENTIMENT METER */
     .sentiment-bar { padding: 14px 16px 0 16px; }
     .sentiment-card {
       background: var(--navy);
@@ -711,7 +705,7 @@
   <header>
     <div class="brand-text" onclick="goToStep(1)">
       <h1>Bear Down Where?</h1>
-      <p class="sub">Pick Your Stadium Style and Site and See What Happens</p>
+      <p class="sub hidden" id="headerSub">You are George McCaskey. Where will the Bears call home?</p>
     </div>
     <div class="header-actions">
       <button class="back-btn hidden" id="headerBackBtn" onclick="goToStep(1)">← Start Over</button>
@@ -719,7 +713,7 @@
     </div>
   </header>
 
-  <!-- STEP 1: GEORGE MCCASKEY HOME SCREEN -->
+  <!-- STEP 1: COMPACT SINGLE-VIEWPORT MOBILE HOME SCREEN -->
   <section id="step1Screen" class="step-one-screen">
     <div class="step-intro-card">
       <div class="george-hero">
@@ -730,26 +724,24 @@
         />
         <div class="george-hero-text">
           <span class="role-tag">Owner Simulator • Step 1 of 2</span>
-          <h2>You are George McCaskey. Pick a Site and See the Results</h2>
+          <h2>You are George McCaskey. Where will the Bears call home?</h2>
         </div>
       </div>
 
       <p class="lead">
-        For more than five years, the Bears have been trying to build a new stadium. Your family, fans, the NFL and politicians all have opinions. But, it’s finally time to make the call.
+        For more than five years, the Bears have been trying to build a new stadium. Your family, da fans, the NFL and politicians all have opinions. But, it’s finally time to make the call.
       </p>
 
       <div class="setup-group">
         <span class="ctrl-label">1. Pick Your Stadium Style:</span>
         <div class="roof-toggle">
           <button class="roof-btn active" id="btnDomed" onclick="setRoof('domed', false)">
-            <svg width="28" height="22" viewBox="0 0 24 18"><path d="M2,14 C2,4 22,4 22,14 Z" fill="#ffffff" stroke="#e85d1a" stroke-width="2"/><rect x="1" y="13" width="22" height="4" rx="1" fill="#e85d1a"/></svg>
-            <span>Domed Stadium</span>
-            <small>Year-Round • Super Bowls &amp; Final Fours</small>
+            <svg width="22" height="17" viewBox="0 0 24 18"><path d="M2,14 C2,4 22,4 22,14 Z" fill="#ffffff" stroke="#e85d1a" stroke-width="2"/><rect x="1" y="13" width="22" height="4" rx="1" fill="#e85d1a"/></svg>
+            <span>Domed</span>
           </button>
           <button class="roof-btn" id="btnOpen" onclick="setRoof('open', false)">
-            <svg width="28" height="22" viewBox="0 0 24 18"><ellipse cx="12" cy="9" rx="10" ry="5" fill="#2b9348" stroke="#e85d1a" stroke-width="2"/><path d="M2,9 L2,14 C2,17 22,17 22,14 L22,9" fill="none" stroke="#e85d1a" stroke-width="2"/></svg>
+            <svg width="22" height="17" viewBox="0 0 24 18"><ellipse cx="12" cy="9" rx="10" ry="5" fill="#2b9348" stroke="#e85d1a" stroke-width="2"/><path d="M2,9 L2,14 C2,17 22,17 22,14 L22,9" fill="none" stroke="#e85d1a" stroke-width="2"/></svg>
             <span>Open-Air</span>
-            <small>Classic Bear Weather • Seasonal</small>
           </button>
         </div>
       </div>
@@ -759,19 +751,15 @@
         <div class="home-site-grid" id="homeSiteGrid">
           <button class="home-site-btn" data-site="arlington" onclick="selectSite('arlington', false)">
             <strong>Arlington Heights</strong>
-            <span>326-acre suburban blank slate • Needs ~$855M+ in new roads &amp; rail</span>
           </button>
           <button class="home-site-btn active" data-site="bridgeport" onclick="selectSite('bridgeport', false)">
             <strong>35th &amp; Shields</strong>
-            <span>3 rail lines + 2 expressways ready • Requires the Sox to find a new home</span>
           </button>
           <button class="home-site-btn" data-site="lakefront" onclick="selectSite('lakefront', false)">
             <strong>Museum Campus</strong>
-            <span>You already play there • Needs ~$1.1B+ in LSD work &amp; faces parkland lawsuits</span>
           </button>
           <button class="home-site-btn" data-site="hammond" onclick="selectSite('hammond', false)">
             <strong>Hammond, IN</strong>
-            <span>Across the state line • $1B+ Indiana subsidies, zero CTA L access</span>
           </button>
         </div>
       </div>
@@ -1572,7 +1560,7 @@
   let hasVotedThisSession = false;
 
   try {
-    const saved = localStorage.getItem("bdw_george_v4");
+    const saved = localStorage.getItem("bdw_george_v5");
     if (saved) tallyState = JSON.parse(saved);
   } catch (e) {}
 
@@ -1581,18 +1569,21 @@
     const step2 = document.getElementById("step2Screen");
     const backBtn = document.getElementById("headerBackBtn");
     const shareBtn = document.getElementById("headerShareBtn");
+    const headerSub = document.getElementById("headerSub");
 
     if (stepNum === 1) {
       step1.classList.remove("hidden");
       step2.classList.add("hidden");
       backBtn.classList.add("hidden");
       shareBtn.classList.add("hidden");
+      headerSub.classList.add("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       step1.classList.add("hidden");
       step2.classList.remove("hidden");
       backBtn.classList.remove("hidden");
       shareBtn.classList.remove("hidden");
+      headerSub.classList.remove("hidden");
       playPlopSound();
       triggerStadiumPlop();
       renderAll();
@@ -1624,7 +1615,7 @@
       hasVotedThisSession = true;
 
       try {
-        localStorage.setItem("bdw_george_v4", JSON.stringify(tallyState));
+        localStorage.setItem("bdw_george_v5", JSON.stringify(tallyState));
       } catch (e) {}
 
       if (GOOGLE_SCRIPT_URL) {
